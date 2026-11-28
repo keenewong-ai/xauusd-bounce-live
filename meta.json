@@ -1,41 +1,13 @@
 {
-  "updated_at": "2026-11-29T03:52:37+08:00",
-  "asof": "2026-11-28",
+  "updated_at": "2026-11-29T07:50:44+08:00",
+  "asof": "2026-11-29",
   "touch_start": "2026-08-29",
   "touch_end": "2026-11-29",
   "week_id": "2026-11-23",
   "hist_rows": 560,
   "hist_bounce_ok": 361,
   "levels_rows": 117,
-  "new_bounces": [
-    {
-      "id": "FVG-S-20260819",
-      "symbol": "JPN225",
-      "date": "2026-09-28",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "66833.5078125",
-      "bounce_atr": "2134.01953125"
-    },
-    {
-      "id": "FVG-S-20260820",
-      "symbol": "JPN225",
-      "date": "2026-09-01",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "66325.3203125",
-      "bounce_atr": "2552.51953125"
-    },
-    {
-      "id": "FVG-S-20260817",
-      "symbol": "USDCAD",
-      "date": "2026-08-31",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "1.3873399496",
-      "bounce_atr": "0.0090498924"
-    }
-  ],
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
