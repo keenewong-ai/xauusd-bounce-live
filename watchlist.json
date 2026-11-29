@@ -1,21 +1,7 @@
 {
-  "week_id": "2026-11-23",
+  "week_id": "2026-11-30",
   "symbols": [
-    "AUDNZD",
-    "AUDUSD",
-    "BTCUSD",
-    "EURNZD",
-    "EURUSD",
-    "GBPNZD",
-    "HK50",
-    "JPN225",
-    "NZDCAD",
-    "NZDCHF",
-    "NZDUSD",
-    "USDCAD",
-    "USDCHF",
-    "USDJPY",
-    "XAUUSD"
+    "NZDJPY"
   ],
-  "updated_at": "2026-11-29T23:52:45+08:00"
+  "updated_at": "2026-11-30T03:53:17+08:00"
 }
