@@ -1,46 +1,46 @@
 {
-  "updated_at": "2026-12-01T15:51:34+08:00",
+  "updated_at": "2026-12-01T19:55:10+08:00",
   "asof": "2026-12-01",
   "touch_start": "2026-08-31",
   "touch_end": "2026-12-01",
   "week_id": "2026-11-30",
-  "hist_rows": 573,
-  "hist_bounce_ok": 366,
-  "levels_rows": 107,
+  "hist_rows": 574,
+  "hist_bounce_ok": 367,
+  "levels_rows": 105,
   "new_bounces": [
     {
-      "id": "SH-20261123",
-      "symbol": "XAUUSD",
+      "id": "SL-20261123",
+      "symbol": "EURUSD",
       "date": "2026-11-30",
       "source": "swing",
-      "side": "sh",
-      "touch_price": "3691",
-      "bounce_atr": "77.8999023438"
+      "side": "sl",
+      "touch_price": "1.0884354115",
+      "bounce_atr": "0.0043413639"
     }
   ],
   "week_reset": false,
   "symbols_added": [
-    "XAUUSD"
+    "EURUSD"
   ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 342,
+  "hist_follow_up_ok": 343,
   "new_follow_ups": [
     {
-      "id": "SH-20261123",
-      "symbol": "XAUUSD",
+      "id": "SL-20261123",
+      "symbol": "EURUSD",
       "date": "2026-11-30",
       "source": "swing",
-      "side": "sh",
-      "extreme_price": "3731.3000488281",
+      "side": "sl",
+      "extreme_price": "1.086602211",
       "impulse_ok": "true",
-      "sw1_time": "2026-11-30 11:00 HKT",
-      "sw2_time": "2026-11-30 13:00 HKT"
+      "sw1_time": "2026-12-01 06:00 HKT",
+      "sw2_time": "2026-12-01 08:00 HKT"
     }
   ],
   "follow_seeded": false,
-  "follow_evaluated": 363
+  "follow_evaluated": 364
 }
