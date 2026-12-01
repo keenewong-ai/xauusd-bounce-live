@@ -1,53 +1,34 @@
 {
-  "updated_at": "2026-12-01T23:47:45+08:00",
+  "updated_at": "2026-12-02T03:56:14+08:00",
   "asof": "2026-12-01",
-  "touch_start": "2026-08-31",
-  "touch_end": "2026-12-01",
+  "touch_start": "2026-09-01",
+  "touch_end": "2026-12-02",
   "week_id": "2026-11-30",
-  "hist_rows": 578,
-  "hist_bounce_ok": 370,
-  "levels_rows": 99,
+  "hist_rows": 570,
+  "hist_bounce_ok": 367,
+  "levels_rows": 97,
   "new_bounces": [
     {
-      "id": "SH-20261117",
-      "symbol": "GBPNZD",
-      "date": "2026-11-30",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "2.403840065",
-      "bounce_atr": "0.0106201172"
-    },
-    {
-      "id": "SH-20261123",
-      "symbol": "GBPNZD",
-      "date": "2026-11-30",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "2.4001200199",
-      "bounce_atr": "0.0069000721"
-    },
-    {
-      "id": "SL-20261123",
-      "symbol": "NZDCHF",
-      "date": "2026-11-25",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "0.4568000138",
-      "bounce_atr": "0.0031199753"
+      "id": "FVG-S-20260817",
+      "symbol": "USDCAD",
+      "date": "2026-09-01",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "1.3873399496",
+      "bounce_atr": "0.0112899542"
     }
   ],
   "week_reset": false,
   "symbols_added": [
-    "GBPNZD",
-    "NZDCHF"
+    "USDCAD"
   ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 344,
+  "hist_follow_up_ok": 341,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 365
+  "follow_evaluated": 362
 }
