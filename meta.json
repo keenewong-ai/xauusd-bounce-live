@@ -1,55 +1,52 @@
 {
-  "updated_at": "2026-12-02T23:48:17+08:00",
+  "updated_at": "2026-12-03T03:47:24+08:00",
   "asof": "2026-12-02",
-  "touch_start": "2026-09-01",
-  "touch_end": "2026-12-02",
+  "touch_start": "2026-09-02",
+  "touch_end": "2026-12-03",
   "week_id": "2026-11-30",
-  "hist_rows": 572,
-  "hist_bounce_ok": 368,
+  "hist_rows": 566,
+  "hist_bounce_ok": 364,
   "levels_rows": 100,
   "new_bounces": [
     {
-      "id": "SH-20261129",
+      "id": "FVG-B-20260822",
       "symbol": "BTCUSD",
-      "date": "2026-12-01",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "60892.546875",
-      "bounce_atr": "1644.4921875"
+      "date": "2026-09-02",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "76526.7109375",
+      "bounce_atr": "5735.5"
     },
     {
-      "id": "FVG-S-20261126",
-      "symbol": "USDCAD",
-      "date": "2026-11-27",
+      "id": "FVG-S-20260820",
+      "symbol": "JPN225",
+      "date": "2026-09-07",
       "source": "fvg",
       "side": "sell",
-      "touch_price": "1.4250899553",
-      "bounce_atr": "0.0038899183"
+      "touch_price": "66325.3203125",
+      "bounce_atr": "3599.140625"
+    },
+    {
+      "id": "FVG-S-20260817",
+      "symbol": "USDCAD",
+      "date": "2026-09-02",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "1.3873399496",
+      "bounce_atr": "0.0112899542"
     }
   ],
   "week_reset": false,
   "symbols_added": [
-    "USDCAD"
+    "JPN225"
   ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 343,
-  "new_follow_ups": [
-    {
-      "id": "SH-20261129",
-      "symbol": "BTCUSD",
-      "date": "2026-12-01",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "61417.125",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-01 22:00 HKT",
-      "sw2_time": "2026-12-02 06:00 HKT"
-    }
-  ],
+  "hist_follow_up_ok": 340,
+  "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 364
+  "follow_evaluated": 361
 }
