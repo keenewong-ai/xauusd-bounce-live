@@ -1,32 +1,13 @@
 {
-  "updated_at": "2026-12-02T11:55:24+08:00",
+  "updated_at": "2026-12-02T15:51:36+08:00",
   "asof": "2026-12-02",
   "touch_start": "2026-09-01",
   "touch_end": "2026-12-02",
   "week_id": "2026-11-30",
-  "hist_rows": 569,
+  "hist_rows": 570,
   "hist_bounce_ok": 366,
-  "levels_rows": 107,
-  "new_bounces": [
-    {
-      "id": "SL-20261123",
-      "symbol": "EURUSD",
-      "date": "2026-11-30",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "1.0884354115",
-      "bounce_atr": "0.0042219162"
-    },
-    {
-      "id": "SH-20261117",
-      "symbol": "GBPNZD",
-      "date": "2026-11-30",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "2.403840065",
-      "bounce_atr": "0.0088400841"
-    }
-  ],
+  "levels_rows": 105,
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
