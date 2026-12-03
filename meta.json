@@ -1,46 +1,15 @@
 {
-  "updated_at": "2026-12-04T03:51:06+08:00",
+  "updated_at": "2026-12-04T07:47:24+08:00",
   "asof": "2026-12-03",
   "touch_start": "2026-09-03",
   "touch_end": "2026-12-04",
   "week_id": "2026-11-30",
-  "hist_rows": 540,
+  "hist_rows": 538,
   "hist_bounce_ok": 339,
-  "levels_rows": 94,
-  "new_bounces": [
-    {
-      "id": "FVG-B-20260822",
-      "symbol": "BTCUSD",
-      "date": "2026-09-10",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "76526.7109375",
-      "bounce_atr": "3291.625"
-    },
-    {
-      "id": "FVG-B-20260731",
-      "symbol": "NZDUSD",
-      "date": "2026-09-03",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "0.5850690007",
-      "bounce_atr": "0.0052323937"
-    },
-    {
-      "id": "FVG-S-20260731",
-      "symbol": "USDCHF",
-      "date": "2026-09-03",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "0.812680006",
-      "bounce_atr": "0.0060800314"
-    }
-  ],
+  "levels_rows": 98,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "NZDUSD",
-    "USDCHF"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
@@ -49,5 +18,5 @@
   "hist_follow_up_ok": 312,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 334
+  "follow_evaluated": 335
 }
