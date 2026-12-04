@@ -1,56 +1,75 @@
 {
-  "updated_at": "2026-12-04T11:51:04+08:00",
+  "updated_at": "2026-12-04T15:50:27+08:00",
   "asof": "2026-12-04",
   "touch_start": "2026-09-03",
   "touch_end": "2026-12-04",
   "week_id": "2026-11-30",
-  "hist_rows": 542,
-  "hist_bounce_ok": 341,
-  "levels_rows": 100,
+  "hist_rows": 544,
+  "hist_bounce_ok": 343,
+  "levels_rows": 95,
   "new_bounces": [
     {
-      "id": "SH-20261124",
-      "symbol": "HK50",
-      "date": "2026-11-27",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "22647.5",
-      "bounce_atr": "282.849609375"
-    },
-    {
-      "id": "FVG-B-20261202",
-      "symbol": "USDJPY",
+      "id": "FVG-S-20261119",
+      "symbol": "XAUUSD",
       "date": "2026-12-03",
       "source": "fvg",
-      "side": "buy",
-      "touch_price": "160.5240020752",
-      "bounce_atr": "0.608001709"
+      "side": "sell",
+      "touch_price": "3759.5",
+      "bounce_atr": "103.5"
+    },
+    {
+      "id": "SH-20261130",
+      "symbol": "XAUUSD",
+      "date": "2026-12-03",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "3731.3000488281",
+      "bounce_atr": "75.3000488281"
     }
   ],
   "week_reset": false,
-  "symbols_added": [
-    "HK50",
-    "USDJPY"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 314,
+  "hist_follow_up_ok": 316,
   "new_follow_ups": [
     {
-      "id": "FVG-B-20261202",
-      "symbol": "USDJPY",
+      "id": "FVG-S-20261119",
+      "symbol": "XAUUSD",
       "date": "2026-12-03",
       "source": "fvg",
-      "side": "buy",
-      "extreme_price": "160.1829986572",
+      "side": "sell",
+      "extreme_price": "3803.6000976562",
       "impulse_ok": "true",
-      "sw1_time": "2026-12-04 03:00 HKT",
-      "sw2_time": "2026-12-04 09:00 HKT"
+      "sw1_time": "2026-12-03 23:00 HKT",
+      "sw2_time": "2026-12-04 05:00 HKT"
+    },
+    {
+      "id": "SH-20261123",
+      "symbol": "XAUUSD",
+      "date": "2026-11-30",
+      "source": "swing",
+      "side": "sh",
+      "extreme_price": "3803.6000976562",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-03 23:00 HKT",
+      "sw2_time": "2026-12-04 05:00 HKT"
+    },
+    {
+      "id": "SH-20261130",
+      "symbol": "XAUUSD",
+      "date": "2026-12-03",
+      "source": "swing",
+      "side": "sh",
+      "extreme_price": "3803.6000976562",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-03 23:00 HKT",
+      "sw2_time": "2026-12-04 05:00 HKT"
     }
   ],
   "follow_seeded": false,
-  "follow_evaluated": 336
+  "follow_evaluated": 338
 }
