@@ -1,55 +1,53 @@
 {
-  "updated_at": "2026-12-04T23:53:35+08:00",
+  "updated_at": "2026-12-05T03:47:49+08:00",
   "asof": "2026-12-04",
-  "touch_start": "2026-09-03",
-  "touch_end": "2026-12-04",
+  "touch_start": "2026-09-04",
+  "touch_end": "2026-12-05",
   "week_id": "2026-11-30",
-  "hist_rows": 549,
-  "hist_bounce_ok": 345,
-  "levels_rows": 90,
+  "hist_rows": 540,
+  "hist_bounce_ok": 337,
+  "levels_rows": 89,
   "new_bounces": [
     {
-      "id": "SH-20261127",
-      "symbol": "NZDCHF",
-      "date": "2026-12-01",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "0.4588150084",
-      "bounce_atr": "0.0033150017"
+      "id": "FVG-B-20260825",
+      "symbol": "USDCAD",
+      "date": "2026-09-04",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "1.3826800585",
+      "bounce_atr": "0.0055799484"
     },
     {
-      "id": "FVG-S-20261126",
-      "symbol": "USDCAD",
-      "date": "2026-11-27",
+      "id": "FVG-S-20260831",
+      "symbol": "XAUUSD",
+      "date": "2026-09-04",
       "source": "fvg",
       "side": "sell",
-      "touch_price": "1.4250899553",
-      "bounce_atr": "0.0079900026"
+      "touch_price": "4521.5",
+      "bounce_atr": "228.5"
     }
   ],
   "week_reset": false,
-  "symbols_added": [
-    "NZDCHF"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 318,
+  "hist_follow_up_ok": 308,
   "new_follow_ups": [
     {
-      "id": "SH-20261127",
-      "symbol": "NZDCHF",
-      "date": "2026-12-01",
+      "id": "SL-20261123",
+      "symbol": "NZDJPY",
+      "date": "2026-11-30",
       "source": "swing",
-      "side": "sh",
-      "extreme_price": "0.4614300132",
+      "side": "sl",
+      "extreme_price": "86.2080001831",
       "impulse_ok": "true",
-      "sw1_time": "2026-12-02 22:00 HKT",
-      "sw2_time": "2026-12-03 06:00 HKT"
+      "sw1_time": "2026-12-04 23:00 HKT",
+      "sw2_time": "2026-12-05 01:00 HKT"
     }
   ],
   "follow_seeded": false,
-  "follow_evaluated": 340
+  "follow_evaluated": 330
 }
