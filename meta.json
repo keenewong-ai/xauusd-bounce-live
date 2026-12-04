@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T03:47:49+08:00",
+  "updated_at": "2026-12-05T07:55:00+08:00",
   "asof": "2026-12-04",
   "touch_start": "2026-09-04",
   "touch_end": "2026-12-05",
@@ -7,26 +7,7 @@
   "hist_rows": 540,
   "hist_bounce_ok": 337,
   "levels_rows": 89,
-  "new_bounces": [
-    {
-      "id": "FVG-B-20260825",
-      "symbol": "USDCAD",
-      "date": "2026-09-04",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "1.3826800585",
-      "bounce_atr": "0.0055799484"
-    },
-    {
-      "id": "FVG-S-20260831",
-      "symbol": "XAUUSD",
-      "date": "2026-09-04",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "4521.5",
-      "bounce_atr": "228.5"
-    }
-  ],
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -35,19 +16,7 @@
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
   "hist_follow_up_ok": 308,
-  "new_follow_ups": [
-    {
-      "id": "SL-20261123",
-      "symbol": "NZDJPY",
-      "date": "2026-11-30",
-      "source": "swing",
-      "side": "sl",
-      "extreme_price": "86.2080001831",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-04 23:00 HKT",
-      "sw2_time": "2026-12-05 01:00 HKT"
-    }
-  ],
+  "new_follow_ups": [],
   "follow_seeded": false,
   "follow_evaluated": 330
 }
