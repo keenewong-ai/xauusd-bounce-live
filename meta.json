@@ -1,56 +1,15 @@
 {
-  "updated_at": "2026-12-06T03:51:44+08:00",
-  "asof": "2026-12-05",
+  "updated_at": "2026-12-06T07:49:43+08:00",
+  "asof": "2026-12-06",
   "touch_start": "2026-09-05",
   "touch_end": "2026-12-06",
   "week_id": "2026-11-30",
   "hist_rows": 538,
   "hist_bounce_ok": 336,
-  "levels_rows": 94,
-  "new_bounces": [
-    {
-      "id": "FVG-B-20260903",
-      "symbol": "EURNZD",
-      "date": "2026-09-07",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "1.9744999409",
-      "bounce_atr": "0.0283401012"
-    },
-    {
-      "id": "FVG-S-20260903",
-      "symbol": "JPN225",
-      "date": "2026-09-07",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "64724.80859375",
-      "bounce_atr": "1998.62890625"
-    },
-    {
-      "id": "FVG-S-20260903",
-      "symbol": "NZDCAD",
-      "date": "2026-09-07",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "0.8115599751",
-      "bounce_atr": "0.0109599829"
-    },
-    {
-      "id": "FVG-B-20260825",
-      "symbol": "USDCAD",
-      "date": "2026-09-07",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "1.3826800585",
-      "bounce_atr": "0.0101699829"
-    }
-  ],
+  "levels_rows": 95,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "EURNZD",
-    "JPN225",
-    "NZDCAD"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
