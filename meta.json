@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T15:56:34+08:00",
+  "updated_at": "2026-12-05T19:47:20+08:00",
   "asof": "2026-12-05",
   "touch_start": "2026-09-04",
   "touch_end": "2026-12-05",
@@ -16,30 +16,7 @@
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
   "hist_follow_up_ok": 309,
-  "new_follow_ups": [
-    {
-      "id": "SH-20261117",
-      "symbol": "AUDNZD",
-      "date": "2026-12-04",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "1.2294199467",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-04 17:00 HKT",
-      "sw2_time": "2026-12-04 21:00 HKT"
-    },
-    {
-      "id": "FVG-B-20261111",
-      "symbol": "USDCAD",
-      "date": "2026-12-04",
-      "source": "fvg",
-      "side": "buy",
-      "extreme_price": "1.4179600477",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-05 01:00 HKT",
-      "sw2_time": "2026-12-05 05:00 HKT"
-    }
-  ],
+  "new_follow_ups": [],
   "follow_seeded": false,
   "follow_evaluated": 331
 }
