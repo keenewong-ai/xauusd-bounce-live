@@ -1,37 +1,15 @@
 {
-  "updated_at": "2026-12-07T03:48:41+08:00",
+  "updated_at": "2026-12-07T07:48:22+08:00",
   "asof": "2026-12-06",
   "touch_start": "2026-09-06",
   "touch_end": "2026-12-07",
   "week_id": "2026-12-07",
   "hist_rows": 541,
   "hist_bounce_ok": 338,
-  "levels_rows": 94,
-  "new_bounces": [
-    {
-      "id": "SL-20261125",
-      "symbol": "AUDUSD",
-      "date": "2026-12-04",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "0.6559798717",
-      "bounce_atr": "0.0029552579"
-    },
-    {
-      "id": "SH-20261127",
-      "symbol": "NZDCHF",
-      "date": "2026-12-01",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "0.4588150084",
-      "bounce_atr": "0.004914999"
-    }
-  ],
-  "week_reset": true,
-  "symbols_added": [
-    "AUDUSD",
-    "NZDCHF"
-  ],
+  "levels_rows": 95,
+  "new_bounces": [],
+  "week_reset": false,
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
