@@ -1,43 +1,22 @@
 {
-  "updated_at": "2026-12-08T03:55:18+08:00",
+  "updated_at": "2026-12-08T07:54:18+08:00",
   "asof": "2026-12-07",
   "touch_start": "2026-09-07",
   "touch_end": "2026-12-08",
   "week_id": "2026-12-07",
-  "hist_rows": 541,
-  "hist_bounce_ok": 340,
-  "levels_rows": 91,
-  "new_bounces": [
-    {
-      "id": "SL-20261125",
-      "symbol": "USDCAD",
-      "date": "2026-12-04",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "1.4207199812",
-      "bounce_atr": "0.0052700043"
-    },
-    {
-      "id": "SL-20261202",
-      "symbol": "USDCAD",
-      "date": "2026-12-04",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "1.4216599464",
-      "bounce_atr": "0.004330039"
-    }
-  ],
+  "hist_rows": 539,
+  "hist_bounce_ok": 338,
+  "levels_rows": 97,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "USDCAD"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 317,
+  "hist_follow_up_ok": 313,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 339
+  "follow_evaluated": 335
 }
