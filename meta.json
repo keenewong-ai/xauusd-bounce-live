@@ -1,34 +1,22 @@
 {
-  "updated_at": "2026-12-07T11:56:46+08:00",
+  "updated_at": "2026-12-07T15:50:19+08:00",
   "asof": "2026-12-07",
   "touch_start": "2026-09-06",
   "touch_end": "2026-12-07",
   "week_id": "2026-12-07",
   "hist_rows": 542,
   "hist_bounce_ok": 339,
-  "levels_rows": 96,
-  "new_bounces": [
-    {
-      "id": "SH-20261113",
-      "symbol": "JPN225",
-      "date": "2026-12-04",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "61902.5",
-      "bounce_atr": "2573.73828125"
-    }
-  ],
+  "levels_rows": 94,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "JPN225"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 309,
+  "hist_follow_up_ok": 314,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 331
+  "follow_evaluated": 336
 }
