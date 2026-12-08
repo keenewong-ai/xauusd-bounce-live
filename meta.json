@@ -1,22 +1,43 @@
 {
-  "updated_at": "2026-12-08T07:54:18+08:00",
-  "asof": "2026-12-07",
+  "updated_at": "2026-12-08T11:55:25+08:00",
+  "asof": "2026-12-08",
   "touch_start": "2026-09-07",
   "touch_end": "2026-12-08",
   "week_id": "2026-12-07",
-  "hist_rows": 539,
-  "hist_bounce_ok": 338,
+  "hist_rows": 543,
+  "hist_bounce_ok": 340,
   "levels_rows": 97,
-  "new_bounces": [],
+  "new_bounces": [
+    {
+      "id": "SL-20261125",
+      "symbol": "AUDUSD",
+      "date": "2026-12-04",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "0.6559798717",
+      "bounce_atr": "0.0046268702"
+    },
+    {
+      "id": "SH-20261113",
+      "symbol": "JPN225",
+      "date": "2026-12-04",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "61902.5",
+      "bounce_atr": "3293.80078125"
+    }
+  ],
   "week_reset": false,
-  "symbols_added": [],
+  "symbols_added": [
+    "AUDUSD"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 313,
+  "hist_follow_up_ok": 316,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 335
+  "follow_evaluated": 338
 }
