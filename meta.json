@@ -1,22 +1,53 @@
 {
-  "updated_at": "2026-12-08T23:50:12+08:00",
+  "updated_at": "2026-12-09T03:52:13+08:00",
   "asof": "2026-12-08",
-  "touch_start": "2026-09-07",
-  "touch_end": "2026-12-08",
+  "touch_start": "2026-09-08",
+  "touch_end": "2026-12-09",
   "week_id": "2026-12-07",
-  "hist_rows": 545,
-  "hist_bounce_ok": 341,
+  "hist_rows": 539,
+  "hist_bounce_ok": 338,
   "levels_rows": 95,
-  "new_bounces": [],
+  "new_bounces": [
+    {
+      "id": "FVG-S-20260820",
+      "symbol": "JPN225",
+      "date": "2026-09-08",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "66325.3203125",
+      "bounce_atr": "3599.140625"
+    },
+    {
+      "id": "FVG-S-20260903",
+      "symbol": "NZDCAD",
+      "date": "2026-09-08",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "0.8115599751",
+      "bounce_atr": "0.0115599632"
+    },
+    {
+      "id": "FVG-B-20260825",
+      "symbol": "USDCAD",
+      "date": "2026-09-08",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "1.3826800585",
+      "bounce_atr": "0.0101699829"
+    }
+  ],
   "week_reset": false,
-  "symbols_added": [],
+  "symbols_added": [
+    "NZDCAD",
+    "USDCAD"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 317,
+  "hist_follow_up_ok": 315,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 340
+  "follow_evaluated": 338
 }
