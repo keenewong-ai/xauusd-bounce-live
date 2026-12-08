@@ -1,27 +1,15 @@
 {
-  "updated_at": "2026-12-08T15:48:10+08:00",
+  "updated_at": "2026-12-08T19:48:23+08:00",
   "asof": "2026-12-08",
   "touch_start": "2026-09-07",
   "touch_end": "2026-12-08",
   "week_id": "2026-12-07",
-  "hist_rows": 545,
+  "hist_rows": 546,
   "hist_bounce_ok": 341,
-  "levels_rows": 96,
-  "new_bounces": [
-    {
-      "id": "SL-20261130",
-      "symbol": "NZDJPY",
-      "date": "2026-12-04",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "86.3489990234",
-      "bounce_atr": "0.4710006714"
-    }
-  ],
+  "levels_rows": 95,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "NZDJPY"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
@@ -30,5 +18,5 @@
   "hist_follow_up_ok": 316,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 338
+  "follow_evaluated": 339
 }
