@@ -1,22 +1,116 @@
 {
-  "updated_at": "2026-12-09T07:54:08+08:00",
-  "asof": "2026-12-08",
+  "updated_at": "2026-12-09T11:50:57+08:00",
+  "asof": "2026-12-09",
   "touch_start": "2026-09-08",
   "touch_end": "2026-12-09",
   "week_id": "2026-12-07",
-  "hist_rows": 536,
-  "hist_bounce_ok": 338,
-  "levels_rows": 100,
-  "new_bounces": [],
+  "hist_rows": 542,
+  "hist_bounce_ok": 345,
+  "levels_rows": 98,
+  "new_bounces": [
+    {
+      "id": "SL-20261204",
+      "symbol": "AUDUSD",
+      "date": "2026-12-08",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "0.6554300189",
+      "bounce_atr": "0.0046359897"
+    },
+    {
+      "id": "SH-20261123",
+      "symbol": "EURNZD",
+      "date": "2026-12-04",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "2.0108499527",
+      "bounce_atr": "0.0165199041"
+    },
+    {
+      "id": "SH-20261130",
+      "symbol": "EURNZD",
+      "date": "2026-12-04",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "2.0102500916",
+      "bounce_atr": "0.015920043"
+    },
+    {
+      "id": "SH-20261201",
+      "symbol": "GBPNZD",
+      "date": "2026-12-03",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "2.4061501026",
+      "bounce_atr": "0.0164701939"
+    },
+    {
+      "id": "SL-20261130",
+      "symbol": "NZDCAD",
+      "date": "2026-12-02",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "0.7718999982",
+      "bounce_atr": "0.0041199923"
+    },
+    {
+      "id": "SL-20261130",
+      "symbol": "NZDUSD",
+      "date": "2026-12-03",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "0.5412514806",
+      "bounce_atr": "0.0036482811"
+    },
+    {
+      "id": "SL-20261203",
+      "symbol": "USDJPY",
+      "date": "2026-12-08",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "160.1829986572",
+      "bounce_atr": "0.7969970703"
+    }
+  ],
   "week_reset": false,
-  "symbols_added": [],
+  "symbols_added": [
+    "AUDUSD",
+    "EURNZD",
+    "GBPNZD",
+    "NZDCAD",
+    "NZDUSD",
+    "USDJPY"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 315,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 322,
+  "new_follow_ups": [
+    {
+      "id": "SL-20261204",
+      "symbol": "AUDUSD",
+      "date": "2026-12-08",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "0.6552199721",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-08 17:00 HKT",
+      "sw2_time": "2026-12-09 03:00 HKT"
+    },
+    {
+      "id": "SL-20261203",
+      "symbol": "USDJPY",
+      "date": "2026-12-08",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "160.1470031738",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-08 10:00 HKT",
+      "sw2_time": "2026-12-08 12:00 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 338
+  "follow_evaluated": 345
 }

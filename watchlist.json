@@ -1,8 +1,14 @@
 {
   "week_id": "2026-12-07",
   "symbols": [
+    "AUDUSD",
+    "EURNZD",
+    "GBPNZD",
     "JPN225",
-    "NZDJPY"
+    "NZDCAD",
+    "NZDJPY",
+    "NZDUSD",
+    "USDJPY"
   ],
-  "updated_at": "2026-12-09T07:54:08+08:00"
+  "updated_at": "2026-12-09T11:50:57+08:00"
 }
