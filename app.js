@@ -205,11 +205,55 @@ function refreshSymbolFilter() {
   if (current && [...sel.options].some(o => o.value === current)) sel.value = current;
 }
 
+
+const COPY_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5.5" y="1.5" width="8" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="4.5" width="8" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+
+function symbolWithCopy(symbol) {
+  const s = String(symbol || '').trim();
+  if (!s || s === '—') return esc(s || '—');
+  const safe = esc(s);
+  return `<span class="sym"><button type="button" class="copy-sym" data-symbol="${safe}" title="複製 ${safe}" aria-label="複製 ${safe}">${COPY_SVG}</button><span>${safe}</span></span>`;
+}
+
+async function copySymbol(symbol, btn) {
+  const text = String(symbol || '').trim();
+  if (!text) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    btn.classList.add('copied');
+    btn.title = '已複製';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.title = `複製 ${text}`;
+    }, 1200);
+  } catch (e) {
+    btn.title = '複製失敗';
+  }
+}
+
+document.addEventListener('click', (ev) => {
+  const btn = ev.target.closest('.copy-sym');
+  if (!btn) return;
+  copySymbol(btn.getAttribute('data-symbol'), btn);
+});
+
 function renderWatch() {
   const chips = $('watchChips');
   const emptyEl = $('watchEmpty');
   const syms = Array.isArray(watchlist.symbols) ? watchlist.symbols : [];
-  chips.innerHTML = syms.map(s => `<span class="chip">${esc(s)}</span>`).join('');
+  chips.innerHTML = syms.map(s => `<span class="chip">${symbolWithCopy(s)}</span>`).join('');
   emptyEl.classList.toggle('hidden', syms.length > 0);
   $('weekLabel').textContent = watchlist.week_id ? `本周 WO：${watchlist.week_id}` : 'week —';
   const upd = metaInfo.updated_at || watchlist.updated_at;
@@ -295,7 +339,7 @@ function render() {
     if (view === 'hist') {
       const level = r.level_top || r.level_bot || '—';
       tr.innerHTML = `
-        <td>${esc(r.symbol || '—')}</td>
+        <td>${symbolWithCopy(r.symbol)}</td>
         <td><code>${esc(r.id || '—')}</code></td>
         <td>${esc(r.date)}${dual.has(`${String(r.symbol || '').toUpperCase()}|${r.date}`) ? ' <span class="tag dual">雙觸發</span>' : ''}</td>
         <td>${esc(weekdaysFor(r.date).hk)}</td>
@@ -314,7 +358,7 @@ function render() {
         <td>${esc(shortTs(r.sw2_time))}</td>`;
     } else {
       tr.innerHTML = `
-        <td>${esc(r.symbol || '—')}</td>
+        <td>${symbolWithCopy(r.symbol)}</td>
         <td><code>${esc(r.id || '—')}</code></td>
         <td>${esc(r.asof_date || '—')}</td>
         <td><span class="tag ${esc(String(r.source||'').toLowerCase())}">${esc(sourceLabel(r.source))}</span></td>

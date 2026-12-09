@@ -128,3 +128,14 @@ dialog {
 .watch-empty { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
 .watch-empty.hidden { display: none; }
 .foot-note { color: var(--muted); }
+
+.sym { display: inline-flex; align-items: center; gap: 6px; }
+.copy-sym {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; padding: 0; margin: 0;
+  border: none; background: transparent; color: var(--muted);
+  cursor: pointer; border-radius: 4px; flex: 0 0 auto;
+}
+.copy-sym:hover, .copy-sym.copied { color: var(--accent); }
+.copy-sym:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+.chip .sym { gap: 6px; }
