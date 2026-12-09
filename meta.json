@@ -1,13 +1,23 @@
 {
-  "updated_at": "2026-12-09T23:52:10+08:00",
+  "updated_at": "2026-12-10T03:53:39+08:00",
   "asof": "2026-12-09",
-  "touch_start": "2026-09-08",
-  "touch_end": "2026-12-09",
+  "touch_start": "2026-09-09",
+  "touch_end": "2026-12-10",
   "week_id": "2026-12-07",
-  "hist_rows": 546,
-  "hist_bounce_ok": 345,
-  "levels_rows": 91,
-  "new_bounces": [],
+  "hist_rows": 541,
+  "hist_bounce_ok": 341,
+  "levels_rows": 89,
+  "new_bounces": [
+    {
+      "id": "FVG-S-20260820",
+      "symbol": "JPN225",
+      "date": "2026-09-25",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "66325.3203125",
+      "bounce_atr": "1625.83203125"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -15,8 +25,8 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 322,
+  "hist_follow_up_ok": 318,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 345
+  "follow_evaluated": 341
 }
