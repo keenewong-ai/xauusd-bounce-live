@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T03:50:45+08:00",
+  "updated_at": "2026-12-11T03:53:54+08:00",
   "asof": "2026-12-10",
   "touch_start": "2026-09-10",
   "touch_end": "2026-12-11",
@@ -7,21 +7,9 @@
   "hist_rows": 547,
   "hist_bounce_ok": 344,
   "levels_rows": 95,
-  "new_bounces": [
-    {
-      "id": "SL-20260730",
-      "symbol": "NZDCHF",
-      "date": "2026-09-10",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "0.4715000093",
-      "bounce_atr": "0.0034299791"
-    }
-  ],
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "NZDCHF"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
