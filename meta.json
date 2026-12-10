@@ -1,13 +1,50 @@
 {
-  "updated_at": "2026-12-10T07:49:28+08:00",
-  "asof": "2026-12-09",
+  "updated_at": "2026-12-10T11:53:04+08:00",
+  "asof": "2026-12-10",
   "touch_start": "2026-09-09",
   "touch_end": "2026-12-10",
   "week_id": "2026-12-07",
-  "hist_rows": 538,
-  "hist_bounce_ok": 341,
-  "levels_rows": 94,
-  "new_bounces": [],
+  "hist_rows": 542,
+  "hist_bounce_ok": 345,
+  "levels_rows": 104,
+  "new_bounces": [
+    {
+      "id": "SL-20261203",
+      "symbol": "EURNZD",
+      "date": "2026-12-09",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "1.9959000349",
+      "bounce_atr": "0.0116299391"
+    },
+    {
+      "id": "SL-20261202",
+      "symbol": "GBPNZD",
+      "date": "2026-12-09",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "2.3943998814",
+      "bounce_atr": "0.0101802349"
+    },
+    {
+      "id": "FVG-B-20261130",
+      "symbol": "JPN225",
+      "date": "2026-12-08",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "59279.140625",
+      "bounce_atr": "1167.46875"
+    },
+    {
+      "id": "FVG-B-20261201",
+      "symbol": "JPN225",
+      "date": "2026-12-07",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "59631.890625",
+      "bounce_atr": "814.71875"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -15,8 +52,53 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 316,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 320,
+  "new_follow_ups": [
+    {
+      "id": "SL-20261203",
+      "symbol": "EURNZD",
+      "date": "2026-12-09",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "1.9947500229",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-09 12:00 HKT",
+      "sw2_time": "2026-12-09 14:00 HKT"
+    },
+    {
+      "id": "SL-20261202",
+      "symbol": "GBPNZD",
+      "date": "2026-12-09",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "2.3901500702",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-09 12:00 HKT",
+      "sw2_time": "2026-12-09 14:00 HKT"
+    },
+    {
+      "id": "FVG-B-20261130",
+      "symbol": "JPN225",
+      "date": "2026-12-08",
+      "source": "fvg",
+      "side": "buy",
+      "extreme_price": "58608.69921875",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-09 08:00 HKT",
+      "sw2_time": "2026-12-10 08:00 HKT"
+    },
+    {
+      "id": "FVG-B-20261201",
+      "symbol": "JPN225",
+      "date": "2026-12-07",
+      "source": "fvg",
+      "side": "buy",
+      "extreme_price": "58608.69921875",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-09 08:00 HKT",
+      "sw2_time": "2026-12-10 08:00 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 339
+  "follow_evaluated": 343
 }
