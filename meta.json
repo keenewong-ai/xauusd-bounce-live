@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T15:53:30+08:00",
+  "updated_at": "2026-12-10T19:51:59+08:00",
   "asof": "2026-12-10",
   "touch_start": "2026-09-09",
   "touch_end": "2026-12-10",
@@ -7,21 +7,9 @@
   "hist_rows": 542,
   "hist_bounce_ok": 346,
   "levels_rows": 104,
-  "new_bounces": [
-    {
-      "id": "SH-20261207",
-      "symbol": "XAUUSD",
-      "date": "2026-12-09",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "3847.8000488281",
-      "bounce_atr": "70.6999511719"
-    }
-  ],
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "XAUUSD"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
