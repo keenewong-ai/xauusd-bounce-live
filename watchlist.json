@@ -4,6 +4,7 @@
     "AUDUSD",
     "BTCUSD",
     "EURNZD",
+    "EURUSD",
     "GBPNZD",
     "GBPUSD",
     "JPN225",
@@ -11,8 +12,9 @@
     "NZDCHF",
     "NZDJPY",
     "NZDUSD",
+    "USDCAD",
     "USDJPY",
     "XAUUSD"
   ],
-  "updated_at": "2026-12-11T15:51:06+08:00"
+  "updated_at": "2026-12-11T19:56:08+08:00"
 }
