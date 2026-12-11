@@ -284,6 +284,16 @@ function filtered() {
       if (from && r.date < from) return false;
       if (to && r.date > to) return false;
     }
+    const filters = colFilters[view];
+    for (const c of colsForView()) {
+      if (c.price) continue;
+      const want = String(filters[c.key] || '').trim();
+      if (!want) continue;
+      const got = String(cellValue(r, c.key) || '');
+      if (c.filter === 'text') {
+        if (!got.toLowerCase().includes(want.toLowerCase())) return false;
+      } else if (got !== want) return false;
+    }
     return true;
   }).sort((a, b) => {
     if (view === 'hist') return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
@@ -293,21 +303,132 @@ function filtered() {
   });
 }
 
-function setThead() {
-  if (view === 'hist') {
-    thead.innerHTML = `<tr>
-      <th>品種</th><th>ID</th><th>日期</th><th>星期（香港）</th><th>星期（紐約）</th>
-      <th>來源</th><th>方向</th><th>觸及價</th><th>反彈(ATR)</th><th>關卡</th><th>WO（參考）</th>
-      <th>反彈極點</th><th>極點日</th><th>明顯跟進</th><th>結構跟進</th><th>HL／LH</th><th>HH／LL</th>
-    </tr>`;
-  } else {
-    thead.innerHTML = `<tr>
-      <th>品種</th><th>ID</th><th>asof</th><th>來源</th><th>方向</th>
-      <th>level_top</th><th>level_bot</th><th>現價(收)</th><th>確認日</th><th>距現價</th><th>WO（參考）</th>
-    </tr>`;
-  }
+
+const HIST_COLS = [
+  { key: 'symbol', label: '品種', filter: 'select' },
+  { key: 'id', label: 'ID', filter: 'text' },
+  { key: 'date', label: '日期', filter: 'select' },
+  { key: 'weekday_hk', label: '星期（香港）', filter: 'select' },
+  { key: 'weekday_ny', label: '星期（紐約）', filter: 'select' },
+  { key: 'source', label: '來源', filter: 'select' },
+  { key: 'side', label: '方向', filter: 'select' },
+  { key: 'touch_price', label: '觸及價', price: true },
+  { key: 'bounce_atr', label: '反彈(ATR)', price: true },
+  { key: 'level', label: '關卡', price: true },
+  { key: 'wo', label: 'WO（參考）', filter: 'select' },
+  { key: 'extreme_price', label: '反彈極點', price: true },
+  { key: 'extreme_date', label: '極點日', filter: 'select' },
+  { key: 'impulse', label: '明顯跟進', filter: 'select' },
+  { key: 'structure', label: '結構跟進', filter: 'select' },
+  { key: 'sw1', label: 'HL／LH', filter: 'text' },
+  { key: 'sw2', label: 'HH／LL', filter: 'text' },
+];
+const LEVEL_COLS = [
+  { key: 'symbol', label: '品種', filter: 'select' },
+  { key: 'id', label: 'ID', filter: 'text' },
+  { key: 'asof', label: 'asof', filter: 'select' },
+  { key: 'source', label: '來源', filter: 'select' },
+  { key: 'side', label: '方向', filter: 'select' },
+  { key: 'level_top', label: 'level_top', price: true },
+  { key: 'level_bot', label: 'level_bot', price: true },
+  { key: 'spot', label: '現價(收)', price: true },
+  { key: 'confirm', label: '確認日', filter: 'select' },
+  { key: 'dist', label: '距現價', price: true },
+  { key: 'wo', label: 'WO（參考）', filter: 'select' },
+];
+const colFilters = { hist: {}, levels: {} };
+const hiddenCols = { hist: new Set(), levels: new Set() };
+
+function colsForView() { return view === 'hist' ? HIST_COLS : LEVEL_COLS; }
+
+function cellValue(r, key) {
+  if (key === 'symbol') return String(r.symbol || '');
+  if (key === 'id') return String(r.id || '');
+  if (key === 'date') return String(r.date || '');
+  if (key === 'weekday_hk') return weekdaysFor(r.date).hk;
+  if (key === 'weekday_ny') return weekdaysFor(r.date).ny;
+  if (key === 'source') return sourceLabel(r.source);
+  if (key === 'side') return sideLabel(r.side);
+  if (key === 'touch_price') return r.touch_price || '—';
+  if (key === 'bounce_atr') return r.bounce_atr || '—';
+  if (key === 'level') return r.level_top || r.level_bot || '—';
+  if (key === 'wo') return r.wo_id || r.wo || '—';
+  if (key === 'extreme_price') return r.extreme_price || '—';
+  if (key === 'extreme_date') return r.extreme_date || '—';
+  if (key === 'impulse') return flagLabel(r.impulse_ok, isPending(r.follow_pending));
+  if (key === 'structure') return flagLabel(r.follow_up_ok || r.structure_ok, isPending(r.follow_pending));
+  if (key === 'sw1') return shortTs(r.sw1_time);
+  if (key === 'sw2') return shortTs(r.sw2_time);
+  if (key === 'asof') return r.asof_date || '—';
+  if (key === 'level_top') return r.level_top || '—';
+  if (key === 'level_bot') return r.level_bot || '—';
+  if (key === 'spot') return r.spot_close || '—';
+  if (key === 'confirm') return r.confirm_date || '—';
+  if (key === 'dist') return r.dist_to_spot || '—';
+  return '';
 }
 
+function cellHtml(r, key, dual) {
+  if (key === 'symbol') return symbolWithCopy(r.symbol);
+  if (key === 'id') return `<code>${esc(r.id || '—')}</code>`;
+  if (key === 'date') {
+    const tag = dual && dual.has(`${String(r.symbol || '').toUpperCase()}|${r.date}`) ? ' <span class="tag dual">雙觸發</span>' : '';
+    return `${esc(r.date)}${tag}`;
+  }
+  if (key === 'source') return `<span class="tag ${esc(String(r.source||'').toLowerCase())}">${esc(sourceLabel(r.source))}</span>`;
+  if (key === 'side') return `<span class="tag ${directionClass(r.side)}">${esc(sideLabel(r.side))}</span>`;
+  return esc(cellValue(r, key));
+}
+
+function baseRowsForOptions() {
+  const list = activeRows();
+  if (view !== 'hist') return list;
+  return list.filter(r => isBounce(r.bounce_ok));
+}
+
+function optionValues(key) {
+  const vals = new Set();
+  for (const r of baseRowsForOptions()) {
+    const v = String(cellValue(r, key) || '').trim();
+    if (v) vals.add(v);
+  }
+  return [...vals].sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
+}
+
+function renderColMenu() {
+  const menu = $('colMenu');
+  if (!menu) return;
+  const cols = colsForView();
+  const hidden = hiddenCols[view];
+  menu.innerHTML = cols.map(c => {
+    const checked = hidden.has(c.key) ? '' : 'checked';
+    return `<label><input type="checkbox" data-col="${esc(c.key)}" ${checked}> ${esc(c.label)}</label>`;
+  }).join('');
+}
+
+function buildHeader() {
+  const cols = colsForView();
+  const hidden = hiddenCols[view];
+  const filters = colFilters[view];
+  thead.innerHTML = '<tr>' + cols.map(c => {
+    const hide = hidden.has(c.key) ? 'col-hidden' : '';
+    let control = '';
+    if (!c.price && c.filter === 'select') {
+      const cur = filters[c.key] || '';
+      const opts = optionValues(c.key).map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
+      control = `<select class="col-filter" data-col="${esc(c.key)}"><option value="">全部</option>${opts}</select>`;
+    } else if (!c.price && c.filter === 'text') {
+      const cur = filters[c.key] || '';
+      control = `<input class="col-filter" data-col="${esc(c.key)}" type="search" placeholder="篩選" value="${esc(cur)}">`;
+    }
+    return `<th class="${hide}" data-col="${esc(c.key)}"><div>${esc(c.label)}</div>${control}</th>`;
+  }).join('') + '</tr>';
+  renderColMenu();
+}
+
+function setThead() {
+  buildHeader();
+}
 function render() {
   setThead();
   renderWatch();
@@ -336,40 +457,11 @@ function render() {
 
   for (const r of list) {
     const tr = document.createElement('tr');
-    if (view === 'hist') {
-      const level = r.level_top || r.level_bot || '—';
-      tr.innerHTML = `
-        <td>${symbolWithCopy(r.symbol)}</td>
-        <td><code>${esc(r.id || '—')}</code></td>
-        <td>${esc(r.date)}${dual.has(`${String(r.symbol || '').toUpperCase()}|${r.date}`) ? ' <span class="tag dual">雙觸發</span>' : ''}</td>
-        <td>${esc(weekdaysFor(r.date).hk)}</td>
-        <td>${esc(weekdaysFor(r.date).ny)}</td>
-        <td><span class="tag ${esc(String(r.source||'').toLowerCase())}">${esc(sourceLabel(r.source))}</span></td>
-        <td><span class="tag ${directionClass(r.side)}">${esc(sideLabel(r.side))}</span></td>
-        <td>${esc(r.touch_price || '—')}</td>
-        <td>${esc(r.bounce_atr || '—')}</td>
-        <td>${esc(level)}</td>
-        <td>${esc(r.wo_id || r.wo || '—')}</td>
-        <td>${esc(r.extreme_price || '—')}</td>
-        <td>${esc(r.extreme_date || '—')}</td>
-        <td>${esc(flagLabel(r.impulse_ok, isPending(r.follow_pending)))}</td>
-        <td>${esc(flagLabel(r.follow_up_ok || r.structure_ok, isPending(r.follow_pending)))}</td>
-        <td>${esc(shortTs(r.sw1_time))}</td>
-        <td>${esc(shortTs(r.sw2_time))}</td>`;
-    } else {
-      tr.innerHTML = `
-        <td>${symbolWithCopy(r.symbol)}</td>
-        <td><code>${esc(r.id || '—')}</code></td>
-        <td>${esc(r.asof_date || '—')}</td>
-        <td><span class="tag ${esc(String(r.source||'').toLowerCase())}">${esc(sourceLabel(r.source))}</span></td>
-        <td><span class="tag ${directionClass(r.side)}">${esc(sideLabel(r.side))}</span></td>
-        <td>${esc(r.level_top || '—')}</td>
-        <td>${esc(r.level_bot || '—')}</td>
-        <td>${esc(r.spot_close || '—')}</td>
-        <td>${esc(r.confirm_date || '—')}</td>
-        <td>${esc(r.dist_to_spot || '—')}</td>
-        <td>${esc(r.wo_id || r.wo || '—')}</td>`;
-    }
+    const hidden = hiddenCols[view];
+    tr.innerHTML = colsForView().map(c => {
+      const hide = hidden.has(c.key) ? ' class="col-hidden"' : '';
+      return `<td${hide}>${cellHtml(r, c.key, dual)}</td>`;
+    }).join('');
     tbody.appendChild(tr);
   }
 
@@ -449,3 +541,41 @@ Promise.all([
   refreshSymbolFilter();
   render();
 });
+
+document.addEventListener('input', (ev) => {
+  const el = ev.target;
+  if (!el.classList || !el.classList.contains('col-filter')) return;
+  colFilters[view][el.dataset.col] = el.value;
+  const keep = { col: el.dataset.col, start: el.selectionStart, end: el.selectionEnd, tag: el.tagName };
+  render();
+  const again = thead.querySelector(`.col-filter[data-col="${keep.col}"]`);
+  if (again) {
+    again.focus();
+    if (keep.tag === 'INPUT' && keep.start != null) {
+      try { again.setSelectionRange(keep.start, keep.end); } catch (e) {}
+    }
+  }
+});
+document.addEventListener('change', (ev) => {
+  const el = ev.target;
+  if (el.matches && el.matches('#colMenu input[type="checkbox"]')) {
+    const key = el.dataset.col;
+    if (el.checked) hiddenCols[view].delete(key);
+    else hiddenCols[view].add(key);
+    render();
+  }
+});
+const pickerBtn = $('colPickerBtn');
+if (pickerBtn) {
+  pickerBtn.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    $('colMenu').classList.toggle('hidden');
+    renderColMenu();
+  });
+  document.addEventListener('click', (ev) => {
+    const menu = $('colMenu');
+    if (!menu || menu.classList.contains('hidden')) return;
+    if (ev.target.closest('#colPickerWrap')) return;
+    menu.classList.add('hidden');
+  });
+}
