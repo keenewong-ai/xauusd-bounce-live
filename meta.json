@@ -1,13 +1,41 @@
 {
-  "updated_at": "2026-12-11T23:50:05+08:00",
+  "updated_at": "2026-12-12T03:55:28+08:00",
   "asof": "2026-12-11",
-  "touch_start": "2026-09-10",
-  "touch_end": "2026-12-11",
+  "touch_start": "2026-09-11",
+  "touch_end": "2026-12-12",
   "week_id": "2026-12-07",
-  "hist_rows": 553,
-  "hist_bounce_ok": 351,
-  "levels_rows": 90,
-  "new_bounces": [],
+  "hist_rows": 540,
+  "hist_bounce_ok": 346,
+  "levels_rows": 92,
+  "new_bounces": [
+    {
+      "id": "FVG-B-20260822",
+      "symbol": "BTCUSD",
+      "date": "2026-09-11",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "76526.7109375",
+      "bounce_atr": "3042.2421875"
+    },
+    {
+      "id": "FVG-S-20260909",
+      "symbol": "NZDCAD",
+      "date": "2026-09-11",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "0.8077110052",
+      "bounce_atr": "0.0090110302"
+    },
+    {
+      "id": "FVG-S-20260908",
+      "symbol": "USDJPY",
+      "date": "2026-09-11",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "154.3869934082",
+      "bounce_atr": "1.0089874268"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -15,31 +43,8 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 326,
-  "new_follow_ups": [
-    {
-      "id": "FVG-B-20261130",
-      "symbol": "JPN225",
-      "date": "2026-12-08",
-      "source": "fvg",
-      "side": "buy",
-      "extreme_price": "58608.69921875",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-09 08:00 HKT",
-      "sw2_time": "2026-12-10 08:00 HKT"
-    },
-    {
-      "id": "FVG-B-20261201",
-      "symbol": "JPN225",
-      "date": "2026-12-07",
-      "source": "fvg",
-      "side": "buy",
-      "extreme_price": "58608.69921875",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-09 08:00 HKT",
-      "sw2_time": "2026-12-10 08:00 HKT"
-    }
-  ],
+  "hist_follow_up_ok": 321,
+  "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 349
+  "follow_evaluated": 344
 }
