@@ -1,87 +1,45 @@
 {
-  "updated_at": "2026-12-11T19:56:08+08:00",
+  "updated_at": "2026-12-11T23:50:05+08:00",
   "asof": "2026-12-11",
   "touch_start": "2026-09-10",
   "touch_end": "2026-12-11",
   "week_id": "2026-12-07",
-  "hist_rows": 554,
+  "hist_rows": 553,
   "hist_bounce_ok": 351,
-  "levels_rows": 89,
-  "new_bounces": [
-    {
-      "id": "SL-20261204",
-      "symbol": "EURUSD",
-      "date": "2026-12-10",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "1.0791561604",
-      "bounce_atr": "0.0060310364"
-    },
-    {
-      "id": "SH-20261123",
-      "symbol": "USDCAD",
-      "date": "2026-12-10",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "1.4373799562",
-      "bounce_atr": "0.0047799349"
-    },
-    {
-      "id": "SH-20261202",
-      "symbol": "USDJPY",
-      "date": "2026-12-10",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "161.4600067139",
-      "bounce_atr": "0.5040130615"
-    }
-  ],
+  "levels_rows": 90,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "EURUSD",
-    "USDCAD"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 322,
+  "hist_follow_up_ok": 326,
   "new_follow_ups": [
     {
-      "id": "SL-20261204",
-      "symbol": "EURUSD",
-      "date": "2026-12-10",
-      "source": "swing",
-      "side": "sl",
-      "extreme_price": "1.0763103962",
+      "id": "FVG-B-20261130",
+      "symbol": "JPN225",
+      "date": "2026-12-08",
+      "source": "fvg",
+      "side": "buy",
+      "extreme_price": "58608.69921875",
       "impulse_ok": "true",
-      "sw1_time": "2026-12-11 12:00 HKT",
-      "sw2_time": "2026-12-11 15:00 HKT"
+      "sw1_time": "2026-12-09 08:00 HKT",
+      "sw2_time": "2026-12-10 08:00 HKT"
     },
     {
-      "id": "SH-20261123",
-      "symbol": "USDCAD",
-      "date": "2026-12-10",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "1.4412599802",
+      "id": "FVG-B-20261201",
+      "symbol": "JPN225",
+      "date": "2026-12-07",
+      "source": "fvg",
+      "side": "buy",
+      "extreme_price": "58608.69921875",
       "impulse_ok": "true",
-      "sw1_time": "2026-12-11 14:00 HKT",
-      "sw2_time": "2026-12-11 16:00 HKT"
-    },
-    {
-      "id": "SH-20261202",
-      "symbol": "USDJPY",
-      "date": "2026-12-10",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "161.716003418",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-11 07:00 HKT",
-      "sw2_time": "2026-12-11 15:00 HKT"
+      "sw1_time": "2026-12-09 08:00 HKT",
+      "sw2_time": "2026-12-10 08:00 HKT"
     }
   ],
   "follow_seeded": false,
-  "follow_evaluated": 345
+  "follow_evaluated": 349
 }
