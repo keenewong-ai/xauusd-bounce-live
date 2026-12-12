@@ -1,13 +1,23 @@
 {
-  "updated_at": "2026-12-12T23:49:02+08:00",
+  "updated_at": "2026-12-13T03:53:18+08:00",
   "asof": "2026-12-12",
-  "touch_start": "2026-09-11",
-  "touch_end": "2026-12-12",
+  "touch_start": "2026-09-12",
+  "touch_end": "2026-12-13",
   "week_id": "2026-12-07",
-  "hist_rows": 544,
-  "hist_bounce_ok": 346,
-  "levels_rows": 100,
-  "new_bounces": [],
+  "hist_rows": 535,
+  "hist_bounce_ok": 340,
+  "levels_rows": 101,
+  "new_bounces": [
+    {
+      "id": "FVG-B-20260822",
+      "symbol": "BTCUSD",
+      "date": "2026-09-13",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "76526.7109375",
+      "bounce_atr": "4805.0546875"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -15,8 +25,8 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 319,
+  "hist_follow_up_ok": 313,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 342
+  "follow_evaluated": 336
 }
