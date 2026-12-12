@@ -1,22 +1,55 @@
 {
-  "updated_at": "2026-12-12T07:53:53+08:00",
-  "asof": "2026-12-11",
+  "updated_at": "2026-12-12T11:51:32+08:00",
+  "asof": "2026-12-12",
   "touch_start": "2026-09-11",
   "touch_end": "2026-12-12",
   "week_id": "2026-12-07",
-  "hist_rows": 540,
-  "hist_bounce_ok": 346,
-  "levels_rows": 92,
-  "new_bounces": [],
+  "hist_rows": 545,
+  "hist_bounce_ok": 347,
+  "levels_rows": 94,
+  "new_bounces": [
+    {
+      "id": "SL-20261209",
+      "symbol": "AUDNZD",
+      "date": "2026-12-11",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "1.2098300457",
+      "bounce_atr": "0.0049999952"
+    },
+    {
+      "id": "SL-20261204",
+      "symbol": "NZDUSD",
+      "date": "2026-12-11",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "0.536241889",
+      "bounce_atr": "0.0042694211"
+    }
+  ],
   "week_reset": false,
-  "symbols_added": [],
+  "symbols_added": [
+    "AUDNZD"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 321,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 318,
+  "new_follow_ups": [
+    {
+      "id": "SL-20261209",
+      "symbol": "AUDNZD",
+      "date": "2026-12-11",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "1.2087999582",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-11 22:00 HKT",
+      "sw2_time": "2026-12-12 00:00 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 344
+  "follow_evaluated": 341
 }
