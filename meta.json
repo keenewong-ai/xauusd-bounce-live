@@ -1,23 +1,13 @@
 {
-  "updated_at": "2026-12-13T03:53:18+08:00",
-  "asof": "2026-12-12",
+  "updated_at": "2026-12-13T07:53:28+08:00",
+  "asof": "2026-12-13",
   "touch_start": "2026-09-12",
   "touch_end": "2026-12-13",
   "week_id": "2026-12-07",
   "hist_rows": 535,
   "hist_bounce_ok": 340,
   "levels_rows": 101,
-  "new_bounces": [
-    {
-      "id": "FVG-B-20260822",
-      "symbol": "BTCUSD",
-      "date": "2026-09-13",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "76526.7109375",
-      "bounce_atr": "4805.0546875"
-    }
-  ],
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
