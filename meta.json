@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:53:23+08:00",
+  "updated_at": "2026-12-12T19:55:52+08:00",
   "asof": "2026-12-12",
   "touch_start": "2026-09-11",
   "touch_end": "2026-12-12",
@@ -7,17 +7,7 @@
   "hist_rows": 544,
   "hist_bounce_ok": 346,
   "levels_rows": 100,
-  "new_bounces": [
-    {
-      "id": "SH-20261207",
-      "symbol": "EURNZD",
-      "date": "2026-12-11",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "2.0148398876",
-      "bounce_atr": "0.01293993"
-    }
-  ],
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -26,30 +16,7 @@
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
   "hist_follow_up_ok": 319,
-  "new_follow_ups": [
-    {
-      "id": "SH-20261207",
-      "symbol": "EURNZD",
-      "date": "2026-12-11",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "2.0152499676",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-11 20:00 HKT",
-      "sw2_time": "2026-12-11 22:00 HKT"
-    },
-    {
-      "id": "SH-20261123",
-      "symbol": "USDCAD",
-      "date": "2026-12-10",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "1.4412000179",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-11 14:00 HKT",
-      "sw2_time": "2026-12-11 16:00 HKT"
-    }
-  ],
+  "new_follow_ups": [],
   "follow_seeded": false,
   "follow_evaluated": 342
 }
