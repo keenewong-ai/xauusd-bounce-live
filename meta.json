@@ -1,15 +1,27 @@
 {
-  "updated_at": "2026-12-13T23:50:03+08:00",
+  "updated_at": "2026-12-14T03:47:31+08:00",
   "asof": "2026-12-13",
-  "touch_start": "2026-09-12",
-  "touch_end": "2026-12-13",
-  "week_id": "2026-12-07",
-  "hist_rows": 535,
+  "touch_start": "2026-09-13",
+  "touch_end": "2026-12-14",
+  "week_id": "2026-12-14",
+  "hist_rows": 534,
   "hist_bounce_ok": 340,
-  "levels_rows": 101,
-  "new_bounces": [],
-  "week_reset": false,
-  "symbols_added": [],
+  "levels_rows": 99,
+  "new_bounces": [
+    {
+      "id": "SH-20261202",
+      "symbol": "NZDCHF",
+      "date": "2026-12-08",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "0.4614300132",
+      "bounce_atr": "0.0023300052"
+    }
+  ],
+  "week_reset": true,
+  "symbols_added": [
+    "NZDCHF"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
