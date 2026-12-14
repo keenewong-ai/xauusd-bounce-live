@@ -1,27 +1,15 @@
 {
-  "updated_at": "2026-12-14T11:54:23+08:00",
+  "updated_at": "2026-12-14T15:53:26+08:00",
   "asof": "2026-12-14",
   "touch_start": "2026-09-13",
   "touch_end": "2026-12-14",
   "week_id": "2026-12-14",
   "hist_rows": 534,
   "hist_bounce_ok": 344,
-  "levels_rows": 100,
-  "new_bounces": [
-    {
-      "id": "SL-20261125",
-      "symbol": "HK50",
-      "date": "2026-12-11",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "21915.880859375",
-      "bounce_atr": "475.439453125"
-    }
-  ],
+  "levels_rows": 99,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "HK50"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
