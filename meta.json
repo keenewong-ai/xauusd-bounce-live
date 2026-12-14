@@ -1,53 +1,34 @@
 {
-  "updated_at": "2026-12-14T07:56:42+08:00",
-  "asof": "2026-12-13",
+  "updated_at": "2026-12-14T11:54:23+08:00",
+  "asof": "2026-12-14",
   "touch_start": "2026-09-13",
   "touch_end": "2026-12-14",
   "week_id": "2026-12-14",
   "hist_rows": 534,
-  "hist_bounce_ok": 343,
-  "levels_rows": 98,
+  "hist_bounce_ok": 344,
+  "levels_rows": 100,
   "new_bounces": [
     {
-      "id": "FVG-B-20261209",
-      "symbol": "NZDCHF",
-      "date": "2026-12-10",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "0.4627000093",
-      "bounce_atr": "0.0021100044"
-    },
-    {
-      "id": "SL-20261204",
-      "symbol": "NZDJPY",
+      "id": "SL-20261125",
+      "symbol": "HK50",
       "date": "2026-12-11",
       "source": "swing",
       "side": "sl",
-      "touch_price": "86.3339996338",
-      "bounce_atr": "0.6409988403"
-    },
-    {
-      "id": "SL-20261204",
-      "symbol": "NZDUSD",
-      "date": "2026-12-11",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "0.536241889",
-      "bounce_atr": "0.002725482"
+      "touch_price": "21915.880859375",
+      "bounce_atr": "475.439453125"
     }
   ],
   "week_reset": false,
   "symbols_added": [
-    "NZDJPY",
-    "NZDUSD"
+    "HK50"
   ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 313,
+  "hist_follow_up_ok": 314,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 336
+  "follow_evaluated": 337
 }
