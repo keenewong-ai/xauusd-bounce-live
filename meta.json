@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-14T15:53:26+08:00",
+  "updated_at": "2026-12-14T19:55:35+08:00",
   "asof": "2026-12-14",
   "touch_start": "2026-09-13",
   "touch_end": "2026-12-14",
   "week_id": "2026-12-14",
-  "hist_rows": 534,
+  "hist_rows": 535,
   "hist_bounce_ok": 344,
-  "levels_rows": 99,
+  "levels_rows": 96,
   "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
@@ -15,8 +15,8 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 314,
+  "hist_follow_up_ok": 313,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 337
+  "follow_evaluated": 336
 }
