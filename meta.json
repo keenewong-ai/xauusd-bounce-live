@@ -1,50 +1,13 @@
 {
-  "updated_at": "2026-12-15T11:51:04+08:00",
+  "updated_at": "2026-12-15T15:53:21+08:00",
   "asof": "2026-12-15",
   "touch_start": "2026-09-14",
   "touch_end": "2026-12-15",
   "week_id": "2026-12-14",
   "hist_rows": 533,
   "hist_bounce_ok": 340,
-  "levels_rows": 99,
-  "new_bounces": [
-    {
-      "id": "SL-20261125",
-      "symbol": "HK50",
-      "date": "2026-12-11",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "21915.880859375",
-      "bounce_atr": "475.439453125"
-    },
-    {
-      "id": "FVG-B-20261209",
-      "symbol": "NZDCHF",
-      "date": "2026-12-10",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "0.4627000093",
-      "bounce_atr": "0.0024800003"
-    },
-    {
-      "id": "SL-20261204",
-      "symbol": "NZDJPY",
-      "date": "2026-12-11",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "86.3339996338",
-      "bounce_atr": "0.6809997559"
-    },
-    {
-      "id": "SL-20261204",
-      "symbol": "NZDUSD",
-      "date": "2026-12-11",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "0.536241889",
-      "bounce_atr": "0.0028271675"
-    }
-  ],
+  "levels_rows": 97,
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
