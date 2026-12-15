@@ -1,41 +1,13 @@
 {
-  "updated_at": "2026-12-16T03:56:49+08:00",
+  "updated_at": "2026-12-16T07:49:40+08:00",
   "asof": "2026-12-15",
   "touch_start": "2026-09-15",
   "touch_end": "2026-12-16",
   "week_id": "2026-12-14",
-  "hist_rows": 524,
+  "hist_rows": 522,
   "hist_bounce_ok": 339,
-  "levels_rows": 93,
-  "new_bounces": [
-    {
-      "id": "FVG-B-20260822",
-      "symbol": "BTCUSD",
-      "date": "2026-09-15",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "76526.7109375",
-      "bounce_atr": "5384.4296875"
-    },
-    {
-      "id": "FVG-S-20260911",
-      "symbol": "HK50",
-      "date": "2026-09-15",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "24851.1796875",
-      "bounce_atr": "493.490234375"
-    },
-    {
-      "id": "SL-20260910",
-      "symbol": "NZDCHF",
-      "date": "2026-09-15",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "0.4708000124",
-      "bounce_atr": "0.0028699934"
-    }
-  ],
+  "levels_rows": 98,
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -43,8 +15,8 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 310,
+  "hist_follow_up_ok": 311,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 334
+  "follow_evaluated": 336
 }
