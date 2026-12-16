@@ -115,8 +115,36 @@ def load_hourly(sym: str) -> pd.DataFrame:
     return df
 
 
+def daily_window(daily: pd.DataFrame, r: dict, n: int = 60) -> pd.DataFrame:
+    """60 daily bars around this bounce, not always the latest 60."""
+    if len(daily) <= n:
+        return daily
+    dates = [ts.date().isoformat() for ts in daily.index]
+
+    def idx_of(day: str | None):
+        if not day:
+            return None
+        if day in dates:
+            return dates.index(day)
+        pos = int(daily.index.get_indexer([pd.Timestamp(day)], method="nearest")[0])
+        return pos if pos >= 0 else None
+
+    anchors = [i for i in (idx_of(r.get("date")), idx_of(r.get("extreme_date"))) if i is not None]
+    if not anchors:
+        return daily.tail(n)
+    latest_start = len(daily) - n
+    if min(anchors) >= latest_start:
+        return daily.tail(n)
+    end = min(len(daily) - 1, max(anchors) + 3)
+    start = end - n + 1
+    if start < 0:
+        start = 0
+        end = min(len(daily) - 1, n - 1)
+    return daily.iloc[start : end + 1]
+
+
 def draw_daily(r: dict, daily: pd.DataFrame, warn) -> Path:
-    d = daily.tail(60)
+    d = daily_window(daily, r)
     dates = [ts.date().isoformat() for ts in d.index]
     ix = {dt: i for i, dt in enumerate(dates)}
     n = len(d)
