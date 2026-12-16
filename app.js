@@ -1,3 +1,35 @@
+
+function chartKey(r) {
+  return `${r.symbol || ''}_${r.id || ''}_${r.date || ''}`.replaceAll('/', '-');
+}
+function chartThumb(r, key) {
+  const suffix = key === 'chart_daily' ? '_d.png' : '_h.png';
+  const src = `charts/${chartKey(r)}${suffix}`;
+  const label = key === 'chart_daily' ? '日線圖' : '1小時圖';
+  return `<button type="button" class="chart-thumb" data-src="${esc(src)}" data-title="${esc(r.symbol || '')} · ${esc(r.id || '')} · ${label}" title="撳一下放大"><img src="${esc(src)}" alt="${esc(r.symbol || '')} ${label}" loading="lazy" onerror="this.closest('button').replaceWith(document.createTextNode('—'))"></button>`;
+}
+function openChart(src, title) {
+  const box = document.getElementById('chartLightbox');
+  if (!box) return;
+  box.querySelector('img').src = src;
+  box.querySelector('.chart-cap').textContent = title;
+  box.classList.remove('hidden');
+}
+document.addEventListener('click', (ev) => {
+  const btn = ev.target.closest('.chart-thumb');
+  if (btn) {
+    openChart(btn.getAttribute('data-src'), btn.getAttribute('data-title'));
+    return;
+  }
+  const box = document.getElementById('chartLightbox');
+  if (box && (ev.target === box || ev.target.closest('.chart-close'))) box.classList.add('hidden');
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape') return;
+  const box = document.getElementById('chartLightbox');
+  if (box) box.classList.add('hidden');
+});
+
 const COLS_HIST = ['symbol','id','date','weekday_hk','weekday_ny','source','side','level_top','level_bot','touch_price','wo','fwd_1_high','fwd_1_low','fwd_3_high','fwd_3_low','fwd_5_high','fwd_5_low','bounce_atr','bounce_ok','extreme_price','extreme_date','impulse_ok','structure_ok','follow_up_ok','follow_pending','sw1_time','sw2_time','follow_error'];
 const COLS_LEVELS = ['symbol','id','asof_date','source','side','level_top','level_bot','spot_close','confirm_date','dist_to_spot','wo','wo_id'];
 
@@ -322,6 +354,8 @@ const HIST_COLS = [
   { key: 'structure', label: '結構跟進', filter: 'select' },
   { key: 'sw1', label: 'HL／LH', filter: 'text' },
   { key: 'sw2', label: 'HH／LL', filter: 'text' },
+  { key: 'chart_daily', label: '日線圖', chart: true },
+  { key: 'chart_1h', label: '1小時圖', chart: true },
 ];
 const LEVEL_COLS = [
   { key: 'symbol', label: '品種', filter: 'select' },
@@ -369,6 +403,7 @@ function cellValue(r, key) {
 }
 
 function cellHtml(r, key, dual) {
+  if (key === 'chart_daily' || key === 'chart_1h') return chartThumb(r, key);
   if (key === 'symbol') return symbolWithCopy(r.symbol);
   if (key === 'id') return `<code>${esc(r.id || '—')}</code>`;
   if (key === 'date') {

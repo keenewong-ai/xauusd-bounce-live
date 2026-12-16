@@ -817,6 +817,14 @@ def refresh(push: bool = False, asof_override: date | None = None) -> dict:
         "succeeded": succeeded,
     }
 
+    try:
+        from chart_images import generate_charts
+        chart_summary = generate_charts()
+        summary["charts_ok"] = chart_summary.get("charts_ok")
+        summary["charts_failed"] = chart_summary.get("charts_failed")
+    except Exception as e:
+        summary["charts_error"] = str(e)
+
     if push:
         try:
             _git_push_site()
@@ -832,7 +840,8 @@ def refresh(push: bool = False, asof_override: date | None = None) -> dict:
 def _git_push_site() -> None:
     """Commit site data files and push to origin main (Pages)."""
     subprocess.run(["git", "add", "data_hist.csv", "data_levels.csv", "watchlist.json", "meta.json",
-                    "index.html", "app.js", "styles.css", "refresh_live.py", "follow_up.py", "README.md"],
+                    "index.html", "app.js", "styles.css", "refresh_live.py", "follow_up.py", "README.md",
+                    "chart_images.py", "warn.png", "charts"],
                    cwd=SITE_DIR, check=False)
     # state stays local (not published) — ensure .gitignore
     st = subprocess.run(["git", "status", "--porcelain"], cwd=SITE_DIR, capture_output=True, text=True)
