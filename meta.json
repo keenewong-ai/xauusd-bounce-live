@@ -1,32 +1,13 @@
 {
-  "updated_at": "2026-12-17T03:54:17+08:00",
+  "updated_at": "2026-12-17T07:56:04+08:00",
   "asof": "2026-12-16",
   "touch_start": "2026-09-16",
   "touch_end": "2026-12-17",
   "week_id": "2026-12-14",
-  "hist_rows": 529,
+  "hist_rows": 523,
   "hist_bounce_ok": 337,
-  "levels_rows": 91,
-  "new_bounces": [
-    {
-      "id": "FVG-B-20260822",
-      "symbol": "BTCUSD",
-      "date": "2026-09-16",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "76526.7109375",
-      "bounce_atr": "10837.046875"
-    },
-    {
-      "id": "FVG-S-20260911",
-      "symbol": "HK50",
-      "date": "2026-09-18",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "24851.1796875",
-      "bounce_atr": "575.619140625"
-    }
-  ],
+  "levels_rows": 97,
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
