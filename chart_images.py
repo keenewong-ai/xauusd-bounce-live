@@ -111,39 +111,67 @@ def load_daily(sym: str) -> pd.DataFrame:
 
 def load_hourly(sym: str) -> pd.DataFrame:
     end = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
-    df = f.load_yahoo_1h(ticker_of(sym), "2026-08-01", end)
+    df = f.load_yahoo_1h(ticker_of(sym), "2026-06-01", end)
     return df
 
 
+NORMAL_DAILY = {"XAUUSD", "JPN225", "BTCUSD", "HK50"}
+
+
+def daily_from_hourly(daily: pd.DataFrame, hourly: pd.DataFrame) -> pd.DataFrame:
+    """Yahoo FX daily open and close are nearly equal. Rebuild chart OHLC from 1H."""
+    h = hourly.copy()
+    if getattr(h.index, "tz", None) is None:
+        h.index = h.index.tz_localize("UTC")
+    else:
+        h.index = h.index.tz_convert("UTC")
+    rows = []
+    for day, g in h.groupby(h.index.date):
+        rows.append(
+            {
+                "day": pd.Timestamp(day),
+                "Open": float(g.iloc[0]["Open"]),
+                "High": float(g["High"].max()),
+                "Low": float(g["Low"].min()),
+                "Close": float(g.iloc[-1]["Close"]),
+            }
+        )
+    if not rows:
+        return daily
+    agg = pd.DataFrame(rows).set_index("day")
+    out = daily.copy()
+    common = out.index.intersection(agg.index)
+    # Keep Yahoo daily high/low: some FX wicks are missing from the 1H bars.
+    out.loc[common, "Open"] = agg.loc[common, "Open"]
+    out.loc[common, "Close"] = agg.loc[common, "Close"]
+    out["High"] = out[["High", "Open", "Close"]].max(axis=1)
+    out["Low"] = out[["Low", "Open", "Close"]].min(axis=1)
+    return out
+
+
 def daily_window(daily: pd.DataFrame, r: dict, n: int = 60) -> pd.DataFrame:
-    """60 daily bars around this bounce, not always the latest 60."""
+    """Latest 60 daily bars, unless the level formed before that window.
+
+    If the FVG or swing formed before the latest 60 bars, start at the formation
+    day and continue through the latest bar, so the touch stays on the chart.
+    """
     if len(daily) <= n:
         return daily
     dates = [ts.date().isoformat() for ts in daily.index]
-
-    def idx_of(day: str | None):
-        if not day:
-            return None
-        if day in dates:
-            return dates.index(day)
-        pos = int(daily.index.get_indexer([pd.Timestamp(day)], method="nearest")[0])
-        return pos if pos >= 0 else None
-
-    anchors = [i for i in (idx_of(r.get("date")), idx_of(r.get("extreme_date"))) if i is not None]
-    if not anchors:
-        return daily.tail(n)
+    formed = formed_date(r["id"])
+    if formed in dates:
+        fi = dates.index(formed)
+    else:
+        fi = int(daily.index.get_indexer([pd.Timestamp(formed)], method="nearest")[0])
     latest_start = len(daily) - n
-    if min(anchors) >= latest_start:
-        return daily.tail(n)
-    end = min(len(daily) - 1, max(anchors) + 3)
-    start = end - n + 1
-    if start < 0:
-        start = 0
-        end = min(len(daily) - 1, n - 1)
-    return daily.iloc[start : end + 1]
+    if fi < latest_start:
+        return daily.iloc[fi:]
+    return daily.tail(n)
 
 
-def draw_daily(r: dict, daily: pd.DataFrame, warn) -> Path:
+def draw_daily(r: dict, daily: pd.DataFrame, warn, hourly: pd.DataFrame | None = None) -> Path:
+    if r["symbol"] not in NORMAL_DAILY and hourly is not None:
+        daily = daily_from_hourly(daily, hourly)
     d = daily_window(daily, r)
     dates = [ts.date().isoformat() for ts in d.index]
     ix = {dt: i for i, dt in enumerate(dates)}
@@ -246,7 +274,7 @@ def draw_daily(r: dict, daily: pd.DataFrame, warn) -> Path:
     ticks = list(range(0, n, 5))
     ax.set_xticks(ticks)
     ax.set_xticklabels([d.index[i].strftime("%m-%d") for i in ticks])
-    ax.set_title(f"{r['symbol']} 日線 · 60 支日線 · 右邊留空三分之一 · {r['id']}", fontsize=12, loc="left", color="#111")
+    ax.set_title(f"{r['symbol']} 日線 · {n} 支日線 · 右邊留空三分之一 · {r['id']}", fontsize=12, loc="left", color="#111")
     fig.tight_layout()
     out = CHART_DIR / f"{chart_key(r['symbol'], r['id'], r['date'])}_d.png"
     fig.savefig(out, facecolor="#ffffff")
@@ -402,7 +430,7 @@ def generate_charts(hist_csv: Path | None = None) -> dict:
                 daily_cache[sym] = load_daily(sym)
             if sym not in hourly_cache:
                 hourly_cache[sym] = load_hourly(sym)
-            dpath = draw_daily(r, daily_cache[sym], warn)
+            dpath = draw_daily(r, daily_cache[sym], warn, hourly_cache[sym])
             hpath = draw_1h(r, hourly_cache[sym], warn)
             keep.add(dpath.name)
             keep.add(hpath.name)
