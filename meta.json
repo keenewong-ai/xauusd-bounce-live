@@ -1,22 +1,114 @@
 {
-  "updated_at": "2026-12-17T07:56:04+08:00",
-  "asof": "2026-12-16",
+  "updated_at": "2026-12-17T11:51:58+08:00",
+  "asof": "2026-12-17",
   "touch_start": "2026-09-16",
   "touch_end": "2026-12-17",
   "week_id": "2026-12-14",
-  "hist_rows": 523,
-  "hist_bounce_ok": 337,
-  "levels_rows": 97,
-  "new_bounces": [],
+  "hist_rows": 531,
+  "hist_bounce_ok": 343,
+  "levels_rows": 95,
+  "new_bounces": [
+    {
+      "id": "SL-20260825",
+      "symbol": "AUDNZD",
+      "date": "2026-12-16",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "1.1979000568",
+      "bounce_atr": "0.0085699558"
+    },
+    {
+      "id": "SL-20261125",
+      "symbol": "AUDNZD",
+      "date": "2026-12-15",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "1.2015999556",
+      "bounce_atr": "0.0048700571"
+    },
+    {
+      "id": "SL-20261208",
+      "symbol": "JPN225",
+      "date": "2026-12-11",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "58608.69921875",
+      "bounce_atr": "949.0625"
+    },
+    {
+      "id": "SL-20261211",
+      "symbol": "JPN225",
+      "date": "2026-12-16",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "57559.828125",
+      "bounce_atr": "1997.93359375"
+    },
+    {
+      "id": "SH-20261119",
+      "symbol": "NZDCHF",
+      "date": "2026-12-16",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "0.4660800099",
+      "bounce_atr": "0.0043600202"
+    },
+    {
+      "id": "SH-20261209",
+      "symbol": "NZDCHF",
+      "date": "2026-12-16",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "0.4658499956",
+      "bounce_atr": "0.0041300058"
+    }
+  ],
   "week_reset": false,
-  "symbols_added": [],
+  "symbols_added": [
+    "AUDNZD",
+    "JPN225"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 305,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 310,
+  "new_follow_ups": [
+    {
+      "id": "SL-20261211",
+      "symbol": "JPN225",
+      "date": "2026-12-16",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "56803.62890625",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-16 14:00 HKT",
+      "sw2_time": "2026-12-17 09:00 HKT"
+    },
+    {
+      "id": "SH-20261119",
+      "symbol": "NZDCHF",
+      "date": "2026-12-16",
+      "source": "swing",
+      "side": "sh",
+      "extreme_price": "0.4661999941",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-16 16:00 HKT",
+      "sw2_time": "2026-12-16 20:00 HKT"
+    },
+    {
+      "id": "SH-20261209",
+      "symbol": "NZDCHF",
+      "date": "2026-12-16",
+      "source": "swing",
+      "side": "sh",
+      "extreme_price": "0.4661999941",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-16 16:00 HKT",
+      "sw2_time": "2026-12-16 20:00 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 329
+  "follow_evaluated": 334
 }
