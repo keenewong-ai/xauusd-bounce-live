@@ -1,76 +1,22 @@
 {
-  "updated_at": "2026-12-17T23:57:26+08:00",
+  "updated_at": "2026-12-18T03:56:05+08:00",
   "asof": "2026-12-17",
-  "touch_start": "2026-09-16",
-  "touch_end": "2026-12-17",
+  "touch_start": "2026-09-17",
+  "touch_end": "2026-12-18",
   "week_id": "2026-12-14",
-  "hist_rows": 533,
-  "hist_bounce_ok": 344,
-  "levels_rows": 88,
-  "new_bounces": [
-    {
-      "id": "SH-20261210",
-      "symbol": "USDJPY",
-      "date": "2026-12-14",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "161.716003418",
-      "bounce_atr": "0.6760101318"
-    },
-    {
-      "id": "SL-20261204",
-      "symbol": "XAUUSD",
-      "date": "2026-12-16",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "3653.6000976562",
-      "bounce_atr": "64.5998535156"
-    },
-    {
-      "id": "SL-20261211",
-      "symbol": "XAUUSD",
-      "date": "2026-12-16",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "3662.3000488281",
-      "bounce_atr": "55.8999023438"
-    }
-  ],
+  "hist_rows": 527,
+  "hist_bounce_ok": 342,
+  "levels_rows": 86,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "USDJPY",
-    "XAUUSD"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
   "hist_follow_up_ok": 313,
-  "new_follow_ups": [
-    {
-      "id": "SL-20261204",
-      "symbol": "XAUUSD",
-      "date": "2026-12-16",
-      "source": "swing",
-      "side": "sl",
-      "extreme_price": "3632.6999511719",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-17 02:00 HKT",
-      "sw2_time": "2026-12-17 04:00 HKT"
-    },
-    {
-      "id": "SL-20261211",
-      "symbol": "XAUUSD",
-      "date": "2026-12-16",
-      "source": "swing",
-      "side": "sl",
-      "extreme_price": "3632.6999511719",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-17 02:00 HKT",
-      "sw2_time": "2026-12-17 04:00 HKT"
-    }
-  ],
+  "new_follow_ups": [],
   "follow_seeded": false,
   "follow_evaluated": 337
 }
