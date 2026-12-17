@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-18T03:56:05+08:00",
+  "updated_at": "2026-12-18T07:47:45+08:00",
   "asof": "2026-12-17",
   "touch_start": "2026-09-17",
   "touch_end": "2026-12-18",
   "week_id": "2026-12-14",
   "hist_rows": 527,
-  "hist_bounce_ok": 342,
-  "levels_rows": 86,
+  "hist_bounce_ok": 341,
+  "levels_rows": 93,
   "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
@@ -18,5 +18,5 @@
   "hist_follow_up_ok": 313,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 337
+  "follow_evaluated": 338
 }
