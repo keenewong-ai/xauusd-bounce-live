@@ -1,46 +1,22 @@
 {
-  "updated_at": "2026-12-18T15:52:04+08:00",
+  "updated_at": "2026-12-18T19:52:45+08:00",
   "asof": "2026-12-18",
   "touch_start": "2026-09-17",
   "touch_end": "2026-12-18",
   "week_id": "2026-12-14",
-  "hist_rows": 533,
+  "hist_rows": 534,
   "hist_bounce_ok": 349,
-  "levels_rows": 94,
-  "new_bounces": [
-    {
-      "id": "SH-20261214",
-      "symbol": "USDCAD",
-      "date": "2026-12-16",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "1.4447100163",
-      "bounce_atr": "0.0043100119"
-    }
-  ],
+  "levels_rows": 92,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "USDCAD"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
   "hist_follow_up_ok": 322,
-  "new_follow_ups": [
-    {
-      "id": "SH-20261214",
-      "symbol": "USDCAD",
-      "date": "2026-12-16",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "1.4481099844",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-17 16:00 HKT",
-      "sw2_time": "2026-12-17 18:00 HKT"
-    }
-  ],
+  "new_follow_ups": [],
   "follow_seeded": false,
   "follow_evaluated": 347
 }
