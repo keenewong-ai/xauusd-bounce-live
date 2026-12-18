@@ -1,23 +1,13 @@
 {
-  "updated_at": "2026-12-19T03:55:08+08:00",
+  "updated_at": "2026-12-19T07:50:23+08:00",
   "asof": "2026-12-18",
   "touch_start": "2026-09-18",
   "touch_end": "2026-12-19",
   "week_id": "2026-12-14",
   "hist_rows": 519,
   "hist_bounce_ok": 342,
-  "levels_rows": 91,
-  "new_bounces": [
-    {
-      "id": "SL-20261211",
-      "symbol": "NZDJPY",
-      "date": "2026-12-16",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "86.2870025635",
-      "bounce_atr": "0.4169998169"
-    }
-  ],
+  "levels_rows": 90,
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -26,30 +16,7 @@
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
   "hist_follow_up_ok": 317,
-  "new_follow_ups": [
-    {
-      "id": "SL-20261215",
-      "symbol": "NZDCHF",
-      "date": "2026-12-17",
-      "source": "swing",
-      "side": "sl",
-      "extreme_price": "0.4597100019",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-18 23:00 HKT",
-      "sw2_time": "2026-12-19 01:00 HKT"
-    },
-    {
-      "id": "SL-20261211",
-      "symbol": "NZDJPY",
-      "date": "2026-12-16",
-      "source": "swing",
-      "side": "sl",
-      "extreme_price": "85.8140029907",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-18 06:00 HKT",
-      "sw2_time": "2026-12-18 10:00 HKT"
-    }
-  ],
+  "new_follow_ups": [],
   "follow_seeded": false,
   "follow_evaluated": 341
 }
