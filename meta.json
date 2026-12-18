@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T19:52:45+08:00",
+  "updated_at": "2026-12-18T23:57:00+08:00",
   "asof": "2026-12-18",
   "touch_start": "2026-09-17",
   "touch_end": "2026-12-18",
@@ -15,8 +15,20 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 322,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 323,
+  "new_follow_ups": [
+    {
+      "id": "SL-20261209",
+      "symbol": "GBPNZD",
+      "date": "2026-12-15",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "2.3849599361",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-18 14:00 HKT",
+      "sw2_time": "2026-12-18 20:00 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 347
+  "follow_evaluated": 348
 }
