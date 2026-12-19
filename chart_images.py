@@ -373,6 +373,20 @@ def draw_1h(r: dict, hourly_utc: pd.DataFrame, warn) -> Path:
             start = max(0, j - 2)
             end = min(n_all - 1, start + 89)
 
+    # Demo: keep the usual 1H window, but extend it if needed so the
+    # touch week's first hourly bar (week opening) and last hourly bar
+    # (week close) are both on the chart.
+    td = pd.Timestamp(r["date"])
+    monday = (td - pd.Timedelta(days=int(td.dayofweek))).date()
+    sunday = (pd.Timestamp(monday) + pd.Timedelta(days=6)).date()
+    week_idx = [i for i, ts in enumerate(hkt_index) if monday <= ts.date() <= sunday]
+    wo_i = week_idx[0] if week_idx else None
+    wc_i = week_idx[-1] if week_idx else None
+    if wo_i is not None and wo_i < start:
+        start = max(0, wo_i - 1)
+    if wc_i is not None and wc_i > end:
+        end = min(n_all - 1, wc_i + 1)
+
     w = h.iloc[start : end + 1]
     n = len(w)
     right = (n - 1) + max(n / 2.0, 1)
@@ -482,6 +496,31 @@ def draw_1h(r: dict, hourly_utc: pd.DataFrame, warn) -> Path:
         wo = float(r["wo"])
         ax.hlines(wo, 0, right, colors="#2563eb", linewidth=1.2, zorder=2)
         ax.text(right - 0.3, wo, f"WO {fmt_px(wo)}\n{r.get('wo_id') or ''}", color="#2563eb", fontsize=8, ha="right", va="bottom")
+
+    # Vertical markers at week opening and week close times.
+    def _vline(idx_all, label, color):
+        if idx_all is None:
+            return
+        local = idx_all - start
+        if not (0 <= local < n):
+            return
+        ax.axvline(local, color=color, linestyle="--", linewidth=1.15, zorder=2)
+        stamp = w.index[local].strftime("%m-%d %H:%M")
+        ax.text(
+            local + 0.35,
+            0.98,
+            f"{label}\n{stamp} HKT",
+            transform=ax.get_xaxis_transform(),
+            color=color,
+            fontsize=8,
+            va="top",
+            ha="left",
+            bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=1.0),
+            zorder=6,
+        )
+
+    _vline(wo_i, "Week Opening", "#7c3aed")
+    _vline(wc_i, "Week Close", "#c2410c")
 
     ax.set_xlim(-1, right)
     ys = [float(w["Low"].min()), float(w["High"].max())]
