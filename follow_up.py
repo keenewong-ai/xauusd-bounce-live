@@ -60,11 +60,23 @@ def daily_bar_index(df: pd.DataFrame, d: date) -> int | None:
     return None
 
 
+def week_end_sunday(d: date) -> date:
+    """Sunday on or after this civil date. Monday-Sunday week."""
+    return d + timedelta(days=(6 - d.weekday()) % 7)
+
+
 def extreme_from_daily(df: pd.DataFrame, touch_i: int, side: str) -> dict[str, Any] | None:
-    """G5: touch bar + at most the next 5 daily bars. Bullish = lowest low, bearish = highest high."""
+    """G5: touch bar + at most the next 5 daily bars, not past that week's Sunday.
+
+    A bounce starts and ends in the same Monday-Sunday week.
+    Bullish = lowest low, bearish = highest high.
+    """
     if touch_i < 0 or touch_i >= len(df):
         return None
     end_i = min(touch_i + 5, len(df) - 1)
+    week_end = week_end_sunday(df.index[touch_i].date())
+    while end_i > touch_i and df.index[end_i].date() > week_end:
+        end_i -= 1
     sl = df.iloc[touch_i : end_i + 1]
     if sl.empty:
         return None

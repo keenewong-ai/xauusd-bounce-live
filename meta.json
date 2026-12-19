@@ -1,13 +1,32 @@
 {
-  "updated_at": "2026-12-19T23:52:28+08:00",
+  "updated_at": "2026-12-20T01:14:17+08:00",
   "asof": "2026-12-19",
-  "touch_start": "2026-09-18",
-  "touch_end": "2026-12-19",
+  "touch_start": "2026-09-19",
+  "touch_end": "2026-12-20",
   "week_id": "2026-12-14",
-  "hist_rows": 520,
-  "hist_bounce_ok": 344,
+  "hist_rows": 514,
+  "hist_bounce_ok": 342,
   "levels_rows": 101,
-  "new_bounces": [],
+  "new_bounces": [
+    {
+      "id": "FVG-S-20260911",
+      "symbol": "HK50",
+      "date": "2026-09-21",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "24851.1796875",
+      "bounce_atr": "575.619140625"
+    },
+    {
+      "id": "FVG-S-20260909",
+      "symbol": "NZDJPY",
+      "date": "2026-09-21",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "90.1299972534",
+      "bounce_atr": "1.4319992065"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -15,8 +34,185 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 319,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 320,
+  "new_follow_ups": [
+    {
+      "id": "SL-20261015",
+      "symbol": "AUDUSD",
+      "date": "2026-11-06",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "0.6855000854",
+      "impulse_ok": "true",
+      "sw1_time": "2026-11-07 01:00 HKT",
+      "sw2_time": "2026-11-09 09:00 HKT"
+    },
+    {
+      "id": "SL-20261125",
+      "symbol": "AUDUSD",
+      "date": "2026-12-04",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "0.6554300189",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-04 21:00 HKT",
+      "sw2_time": "2026-12-07 16:00 HKT"
+    },
+    {
+      "id": "SL-20261015",
+      "symbol": "BTCUSD",
+      "date": "2026-10-24",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "79145.5390625",
+      "impulse_ok": "true",
+      "sw1_time": "2026-10-25 05:00 HKT",
+      "sw2_time": "2026-10-25 07:00 HKT"
+    },
+    {
+      "id": "FVG-B-20261030",
+      "symbol": "GBPUSD",
+      "date": "2026-11-06",
+      "source": "fvg",
+      "side": "buy",
+      "extreme_price": "1.334400773",
+      "impulse_ok": "true",
+      "sw1_time": "2026-11-07 01:00 HKT",
+      "sw2_time": "2026-11-09 12:00 HKT"
+    },
+    {
+      "id": "FVG-B-20261001",
+      "symbol": "JPN225",
+      "date": "2026-10-13",
+      "source": "fvg",
+      "side": "buy",
+      "extreme_price": "64092.73828125",
+      "impulse_ok": "true",
+      "sw1_time": "2026-10-16 11:00 HKT",
+      "sw2_time": "2026-10-16 13:00 HKT"
+    },
+    {
+      "id": "SL-20261106",
+      "symbol": "NZDCAD",
+      "date": "2026-11-25",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "0.7760000229",
+      "impulse_ok": "true",
+      "sw1_time": "2026-11-26 06:00 HKT",
+      "sw2_time": "2026-11-26 08:00 HKT"
+    },
+    {
+      "id": "SL-20261015",
+      "symbol": "NZDCHF",
+      "date": "2026-10-28",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "0.4614799917",
+      "impulse_ok": "true",
+      "sw1_time": "2026-10-30 16:00 HKT",
+      "sw2_time": "2026-10-30 21:00 HKT"
+    },
+    {
+      "id": "SL-20260915",
+      "symbol": "NZDJPY",
+      "date": "2026-09-25",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "88.9430007935",
+      "impulse_ok": "true",
+      "sw1_time": "2026-09-26 01:00 HKT",
+      "sw2_time": "2026-09-28 08:00 HKT"
+    },
+    {
+      "id": "SL-20261008",
+      "symbol": "NZDJPY",
+      "date": "2026-10-28",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "88.1979980469",
+      "impulse_ok": "true",
+      "sw1_time": "2026-10-28 13:00 HKT",
+      "sw2_time": "2026-10-28 15:00 HKT"
+    },
+    {
+      "id": "SL-20261015",
+      "symbol": "NZDJPY",
+      "date": "2026-10-28",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "88.1979980469",
+      "impulse_ok": "true",
+      "sw1_time": "2026-10-28 13:00 HKT",
+      "sw2_time": "2026-10-28 15:00 HKT"
+    },
+    {
+      "id": "SL-20261023",
+      "symbol": "NZDJPY",
+      "date": "2026-10-28",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "88.1979980469",
+      "impulse_ok": "true",
+      "sw1_time": "2026-10-28 13:00 HKT",
+      "sw2_time": "2026-10-28 15:00 HKT"
+    },
+    {
+      "id": "SL-20261014",
+      "symbol": "NZDUSD",
+      "date": "2026-11-06",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "0.5528924465",
+      "impulse_ok": "true",
+      "sw1_time": "2026-11-07 02:00 HKT",
+      "sw2_time": "2026-11-09 08:00 HKT"
+    },
+    {
+      "id": "SL-20261104",
+      "symbol": "NZDUSD",
+      "date": "2026-11-06",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "0.5528924465",
+      "impulse_ok": "true",
+      "sw1_time": "2026-11-07 02:00 HKT",
+      "sw2_time": "2026-11-09 08:00 HKT"
+    },
+    {
+      "id": "SL-20261002",
+      "symbol": "USDCAD",
+      "date": "2026-10-09",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "1.4206000566",
+      "impulse_ok": "true",
+      "sw1_time": "2026-10-09 13:00 HKT",
+      "sw2_time": "2026-10-09 15:00 HKT"
+    },
+    {
+      "id": "SL-20261007",
+      "symbol": "USDCAD",
+      "date": "2026-10-09",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "1.4206000566",
+      "impulse_ok": "true",
+      "sw1_time": "2026-10-09 13:00 HKT",
+      "sw2_time": "2026-10-09 15:00 HKT"
+    },
+    {
+      "id": "SL-20261030",
+      "symbol": "XAUUSD",
+      "date": "2026-11-12",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "3856.6999511719",
+      "impulse_ok": "true",
+      "sw1_time": "2026-11-13 05:00 HKT",
+      "sw2_time": "2026-11-13 08:00 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 343
+  "follow_evaluated": 341
 }

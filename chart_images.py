@@ -149,24 +149,42 @@ def daily_from_hourly(daily: pd.DataFrame, hourly: pd.DataFrame) -> pd.DataFrame
     return out
 
 
-def daily_window(daily: pd.DataFrame, r: dict, n: int = 60) -> pd.DataFrame:
-    """Latest 60 daily bars, unless the level formed before that window.
+def week_end_sunday(iso: str) -> str:
+    """Sunday on or after this civil date. Monday-Sunday week."""
+    dt = pd.Timestamp(iso)
+    add = (6 - int(dt.dayofweek)) % 7
+    return (dt + pd.Timedelta(days=add)).date().isoformat()
 
-    If the FVG or swing formed before the latest 60 bars, start at the formation
-    day and continue through the latest bar, so the touch stays on the chart.
+
+def daily_window(daily: pd.DataFrame, r: dict, n: int = 60) -> pd.DataFrame:
+    """Daily bars through the Sunday of the touch week.
+
+    Start stays the later of: 60 bars before that Sunday, or the formation day
+    when formation is earlier than those 60 bars. A week that has not ended yet
+    stops at the latest available bar.
     """
-    if len(daily) <= n:
-        return daily
     dates = [ts.date().isoformat() for ts in daily.index]
+    end_iso = week_end_sunday(r["date"])
+    end_i = len(daily) - 1
+    for i, dt in enumerate(dates):
+        if dt > end_iso:
+            end_i = i - 1
+            break
+    if end_i < 0:
+        end_i = 0
+    clipped = daily.iloc[: end_i + 1]
+    if len(clipped) <= n:
+        return clipped
+    cdates = [ts.date().isoformat() for ts in clipped.index]
     formed = formed_date(r["id"])
-    if formed in dates:
-        fi = dates.index(formed)
+    if formed in cdates:
+        fi = cdates.index(formed)
     else:
-        fi = int(daily.index.get_indexer([pd.Timestamp(formed)], method="nearest")[0])
-    latest_start = len(daily) - n
+        fi = int(clipped.index.get_indexer([pd.Timestamp(formed)], method="nearest")[0])
+    latest_start = len(clipped) - n
     if fi < latest_start:
-        return daily.iloc[fi:]
-    return daily.tail(n)
+        return clipped.iloc[fi:]
+    return clipped.tail(n)
 
 
 def draw_daily(r: dict, daily: pd.DataFrame, warn, hourly: pd.DataFrame | None = None) -> Path:
