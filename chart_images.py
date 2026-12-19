@@ -389,6 +389,63 @@ def draw_1h(r: dict, hourly_utc: pd.DataFrame, warn) -> Path:
         mark(parse_hkt(r.get("sw1_time")), "LH", "#1d4ed8", True, span * 0.08)
         mark(parse_hkt(r.get("sw2_time")), "LL", "#6d28d9", False, -span * 0.10)
 
+    # Same bounce cause as the daily chart: swing line or FVG zone.
+    formed = formed_date(r["id"])
+    left = 0
+    for i, ts in enumerate(w.index):
+        if ts.date().isoformat() >= formed:
+            left = i
+            break
+    else:
+        left = 0
+    if w.index[0].date().isoformat() > formed:
+        left = 0
+    top = float(r["level_top"])
+    bot = float(r["level_bot"])
+    if r["source"] == "fvg":
+        color = "#089981" if bull else "#f23645"
+        ax.add_patch(
+            Rectangle(
+                (left, min(top, bot)),
+                right - left,
+                abs(top - bot),
+                facecolor=color,
+                alpha=0.16,
+                edgecolor=color,
+                linewidth=1.0,
+                zorder=1,
+            )
+        )
+        label = ("買方低效率 " if bull else "賣方低效率 ") + r["id"]
+        ax.text(
+            0.2,
+            max(top, bot),
+            f"{label}  上沿 {fmt_px(top)}  下沿 {fmt_px(bot)}",
+            color="#0f766e" if bull else "#9f1239",
+            fontsize=8,
+            va="bottom",
+            ha="left",
+            bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=1.2),
+            zorder=6,
+        )
+    else:
+        level = bot if r["side"] == "sl" else top
+        if abs(top - bot) < 1e-12:
+            level = top
+        ax.hlines(level, left, right, colors="#1d4ed8", linestyles="--", linewidth=1.5, zorder=2)
+        kind = "Swing Low" if r["side"] == "sl" else "Swing High"
+        ax.text(
+            0.2,
+            level,
+            f"{kind} {r['id']}  {fmt_px(level)}",
+            color="#1d4ed8",
+            fontsize=8,
+            va="bottom",
+            ha="left",
+            bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=1.2),
+            zorder=6,
+        )
+
     if r.get("wo"):
         wo = float(r["wo"])
         ax.hlines(wo, 0, right, colors="#2563eb", linewidth=1.2, zorder=2)
@@ -398,6 +455,8 @@ def draw_1h(r: dict, hourly_utc: pd.DataFrame, warn) -> Path:
     ys = [float(w["Low"].min()), float(w["High"].max())]
     if r.get("wo"):
         ys.append(float(r["wo"]))
+    ys.append(float(r["level_top"]))
+    ys.append(float(r["level_bot"]))
     pad = (max(ys) - min(ys)) * 0.14 or 1
     ax.set_ylim(min(ys) - pad * 1.6, max(ys) + pad * 2.0)
     step = max(1, n // 10)
