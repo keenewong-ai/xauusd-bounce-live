@@ -514,6 +514,24 @@ def write_csv(path: Path, rows: list[dict], header: list[str]) -> None:
             w.writerow(out)
 
 
+def with_symbol(symbol: str, value: str) -> str:
+    """Prefix an ID with its symbol so the same level ID cannot collide across symbols."""
+    symbol = str(symbol or "").strip()
+    value = str(value or "").strip()
+    if not symbol or not value or value.startswith(symbol + "-"):
+        return value
+    return f"{symbol}-{value}"
+
+
+def prefix_row_ids(rows: list[dict]) -> None:
+    for r in rows:
+        sym = r.get("symbol", "")
+        if "id" in r:
+            r["id"] = with_symbol(sym, r.get("id", ""))
+        if r.get("wo_id"):
+            r["wo_id"] = with_symbol(sym, r.get("wo_id", ""))
+
+
 def event_key(r: dict) -> str:
     return f"{r.get('symbol','')}|{r.get('id','')}|{r.get('date','')}|{r.get('source','')}"
 
@@ -602,6 +620,10 @@ def refresh(push: bool = False, asof_override: date | None = None) -> dict:
             time.sleep(0.35)
         annotate_events(rows_a_fvg, df, df_1h, err_1h)
         annotate_events(rows_a_sw, df, df_1h, err_1h)
+        prefix_row_ids(rows_a_fvg)
+        prefix_row_ids(rows_a_sw)
+        prefix_row_ids(rows_b_fvg)
+        prefix_row_ids(rows_b_sw)
         all_a.extend(rows_a_fvg)
         all_a.extend(rows_a_sw)
         all_b.extend(rows_b_fvg)

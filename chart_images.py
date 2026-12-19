@@ -85,7 +85,13 @@ def add_warn(ax, warn, x, y, below=False):
 
 
 def formed_date(level_id: str) -> str:
-    raw = level_id.split("-")[-1]
+    raw = ""
+    for part in reversed(str(level_id).split("-")):
+        if len(part) == 8 and part.isdigit():
+            raw = part
+            break
+    if not raw:
+        raw = str(level_id).split("-")[-1]
     return f"{raw[:4]}-{raw[4:6]}-{raw[6:8]}"
 
 
@@ -281,7 +287,10 @@ def draw_daily(r: dict, daily: pd.DataFrame, warn, hourly: pd.DataFrame | None =
     if r.get("wo"):
         wo = float(r["wo"])
         wo_id = str(r.get("wo_id") or "")
-        monday = wo_id.replace("WO-", "") if wo_id.startswith("WO-") else ""
+        monday = ""
+        marker = wo_id.rfind("WO-")
+        if marker >= 0:
+            monday = wo_id[marker + 3: marker + 11]
         if len(monday) == 8 and monday.isdigit():
             monday = f"{monday[:4]}-{monday[4:6]}-{monday[6:]}"
         else:
