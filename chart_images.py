@@ -280,7 +280,21 @@ def draw_daily(r: dict, daily: pd.DataFrame, warn, hourly: pd.DataFrame | None =
 
     if r.get("wo"):
         wo = float(r["wo"])
-        ax.hlines(wo, 0, right, colors="#2563eb", linewidth=1.2, zorder=2)
+        wo_id = str(r.get("wo_id") or "")
+        monday = wo_id.replace("WO-", "") if wo_id.startswith("WO-") else ""
+        if len(monday) == 8 and monday.isdigit():
+            monday = f"{monday[:4]}-{monday[4:6]}-{monday[6:]}"
+        else:
+            td = pd.Timestamp(r["date"])
+            monday = (td - pd.Timedelta(days=int(td.dayofweek))).date().isoformat()
+        left_wo = 0
+        for i, dt in enumerate(dates):
+            if dt >= monday:
+                left_wo = i
+                break
+        else:
+            left_wo = n - 1
+        ax.hlines(wo, left_wo, right, colors="#2563eb", linewidth=1.2, zorder=2)
         ax.text(right - 0.4, wo, f"WO {fmt_px(wo)}\n{r.get('wo_id') or ''}", color="#2563eb", fontsize=8, ha="right", va="bottom")
 
     ax.set_xlim(-1, right)
