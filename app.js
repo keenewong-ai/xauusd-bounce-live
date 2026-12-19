@@ -614,3 +614,268 @@ if (pickerBtn) {
     menu.classList.add('hidden');
   });
 }
+
+/* Demo: one date-range picker replacing 由 / 至 */
+(() => {
+  const trigger = $('rangeTrigger');
+  const panel = $('drp');
+  const backdrop = $('drpBackdrop');
+  if (!trigger || !panel) return;
+
+  const WEEK = ['一', '二', '三', '四', '五', '六', '日'];
+  let viewMonth = null; // Date at day 1 of left month
+  let draftFrom = '';
+  let draftTo = '';
+  let pickingEnd = false;
+  let activePreset = '';
+  let riseIso = '';
+
+  function parseIso(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+  }
+  function isoOf(dt) {
+    return dt.toISOString().slice(0, 10);
+  }
+  function addDays(iso, n) {
+    const dt = parseIso(iso);
+    dt.setUTCDate(dt.getUTCDate() + n);
+    return isoOf(dt);
+  }
+  function mondayOf(iso) {
+    const dt = parseIso(iso);
+    const dow = dt.getUTCDay(); // 0 Sun
+    const back = dow === 0 ? 6 : dow - 1;
+    dt.setUTCDate(dt.getUTCDate() - back);
+    return isoOf(dt);
+  }
+  function monthStart(y, m) {
+    return new Date(Date.UTC(y, m, 1, 12));
+  }
+  function fmtLabel(iso) {
+    if (!iso) return '—';
+    const [y, m, d] = iso.split('-');
+    return `${y}-${m}-${d}`;
+  }
+  function syncTrigger() {
+    const a = $('from').value;
+    const b = $('to').value;
+    if (!a && !b) $('rangeTriggerText').textContent = '全部日期';
+    else $('rangeTriggerText').textContent = `${a || '…'}  –  ${b || '…'}`;
+  }
+  function emitFilter() {
+    $('from').dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function presetRange(name) {
+    const today = civilIsoHK();
+    if (name === 'today') return [today, today];
+    if (name === 'yesterday') {
+      const y = addDays(today, -1);
+      return [y, y];
+    }
+    if (name === 'thisWeek') return [mondayOf(today), today];
+    if (name === 'lastWeek') {
+      const mon = mondayOf(today);
+      return [addDays(mon, -7), addDays(mon, -1)];
+    }
+    if (name === 'thisMonth') return [today.slice(0, 8) + '01', today];
+    if (name === 'lastMonth') {
+      const dt = parseIso(today.slice(0, 8) + '01');
+      dt.setUTCMonth(dt.getUTCMonth() - 1);
+      const start = isoOf(dt);
+      const endDt = parseIso(today.slice(0, 8) + '01');
+      endDt.setUTCDate(0);
+      return [start, isoOf(endDt)];
+    }
+    if (name === 'thisYear') return [today.slice(0, 4) + '-01-01', today];
+    if (name === 'lastYear') {
+      const y = +today.slice(0, 4) - 1;
+      return [`${y}-01-01`, `${y}-12-31`];
+    }
+    if (name === 'all') return ['', ''];
+    return [draftFrom, draftTo];
+  }
+
+  function renderMonth(host, year, month, showPrev, showNext) {
+    const first = monthStart(year, month);
+    const title = `${year}年${month + 1}月`;
+    const startDow = (first.getUTCDay() + 6) % 7; // Monday=0
+    const daysInMonth = new Date(Date.UTC(year, month + 1, 0, 12)).getUTCDate();
+    const prevDays = new Date(Date.UTC(year, month, 0, 12)).getUTCDate();
+    const cells = [];
+    for (let i = 0; i < 42; i++) {
+      let y = year, m = month, d, out = false;
+      if (i < startDow) {
+        d = prevDays - startDow + 1 + i;
+        m = month - 1;
+        if (m < 0) { m = 11; y -= 1; }
+        out = true;
+      } else if (i >= startDow + daysInMonth) {
+        d = i - startDow - daysInMonth + 1;
+        m = month + 1;
+        if (m > 11) { m = 0; y += 1; }
+        out = true;
+      } else {
+        d = i - startDow + 1;
+      }
+      const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      cells.push({ iso, d, out });
+    }
+    const a = draftFrom;
+    const b = draftTo || draftFrom;
+    const lo = a && b ? (a < b ? a : b) : a;
+    const hi = a && b ? (a < b ? b : a) : a;
+    host.innerHTML = `
+      <div class="drp-cal-head">
+        <button type="button" class="drp-nav" data-nav="-1" ${showPrev ? '' : 'hidden'} aria-label="上一個月">‹</button>
+        <span>${title}</span>
+        <button type="button" class="drp-nav" data-nav="1" ${showNext ? '' : 'hidden'} aria-label="下一個月">›</button>
+      </div>
+      <div class="drp-week">${WEEK.map(w => `<span>${w}</span>`).join('')}</div>
+      <div class="drp-grid">
+        ${cells.map(c => {
+          const isStart = lo && c.iso === lo;
+          const isEnd = hi && c.iso === hi;
+          const inRange = lo && hi && c.iso > lo && c.iso < hi;
+          const cls = [
+            'drp-day',
+            c.out ? 'out' : '',
+            isStart ? 'start' : '',
+            isEnd ? 'end' : '',
+            inRange ? 'in-range' : '',
+            isStart && lo !== hi ? 'range-start' : '',
+            isEnd && lo !== hi ? 'range-end' : '',
+            riseIso && c.iso === riseIso ? 'rising' : ''
+          ].filter(Boolean).join(' ');
+          return `<button type="button" class="${cls}" data-iso="${c.iso}"><span class="ring"></span><span class="num">${c.d}</span>${riseIso === c.iso ? '<span class="shadow"></span>' : ''}</button>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function renderPicker() {
+    if (!viewMonth) {
+      const base = parseIso(draftFrom || civilIsoHK());
+      viewMonth = monthStart(base.getUTCFullYear(), base.getUTCMonth());
+    }
+    const y = viewMonth.getUTCFullYear();
+    const m = viewMonth.getUTCMonth();
+    const next = monthStart(y, m + 1);
+    renderMonth($('drpCalLeft'), y, m, true, false);
+    renderMonth($('drpCalRight'), next.getUTCFullYear(), next.getUTCMonth(), false, true);
+    $('drpStartLabel').textContent = fmtLabel(draftFrom);
+    $('drpEndLabel').textContent = fmtLabel(draftTo || (pickingEnd ? '' : draftFrom));
+    panel.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.preset === activePreset);
+    });
+  }
+
+  function placePanel() {
+    const r = trigger.getBoundingClientRect();
+    const width = Math.min(760, window.innerWidth - 24);
+    let left = r.left;
+    if (left + width > window.innerWidth - 12) left = window.innerWidth - width - 12;
+    if (left < 12) left = 12;
+    let top = r.bottom + 8;
+    panel.style.left = left + 'px';
+    panel.style.top = top + 'px';
+    const h = panel.offsetHeight;
+    if (top + h > window.innerHeight - 12) {
+      top = Math.max(12, r.top - h - 8);
+      panel.style.top = top + 'px';
+    }
+  }
+
+  function openPicker() {
+    draftFrom = $('from').value;
+    draftTo = $('to').value;
+    pickingEnd = false;
+    activePreset = '';
+    riseIso = '';
+    const base = parseIso(draftFrom || civilIsoHK());
+    viewMonth = monthStart(base.getUTCFullYear(), base.getUTCMonth());
+    panel.classList.remove('hidden');
+    backdrop.classList.remove('hidden');
+    trigger.setAttribute('aria-expanded', 'true');
+    renderPicker();
+    placePanel();
+  }
+  function closePicker() {
+    panel.classList.add('hidden');
+    backdrop.classList.add('hidden');
+    trigger.setAttribute('aria-expanded', 'false');
+  }
+
+  trigger.addEventListener('click', () => {
+    if (panel.classList.contains('hidden')) openPicker();
+    else closePicker();
+  });
+  backdrop.addEventListener('click', closePicker);
+  $('drpCancel').addEventListener('click', closePicker);
+  $('drpApply').addEventListener('click', () => {
+    let a = draftFrom;
+    let b = draftTo;
+    if (a && !b) b = a;
+    if (a && b && a > b) { const t = a; a = b; b = t; }
+    $('from').value = a;
+    $('to').value = b;
+    syncTrigger();
+    emitFilter();
+    closePicker();
+  });
+
+  panel.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav) {
+      const dir = Number(nav.dataset.nav);
+      viewMonth = monthStart(viewMonth.getUTCFullYear(), viewMonth.getUTCMonth() + dir);
+      riseIso = '';
+      renderPicker();
+      return;
+    }
+    const preset = e.target.closest('[data-preset]');
+    if (preset) {
+      activePreset = preset.dataset.preset;
+      const [a, b] = presetRange(activePreset);
+      draftFrom = a;
+      draftTo = b;
+      pickingEnd = false;
+      riseIso = a;
+      if (a) {
+        const dt = parseIso(a);
+        viewMonth = monthStart(dt.getUTCFullYear(), dt.getUTCMonth());
+      }
+      renderPicker();
+      return;
+    }
+    const day = e.target.closest('[data-iso]');
+    if (!day) return;
+    const iso = day.dataset.iso;
+    activePreset = '';
+    riseIso = iso;
+    if (!pickingEnd || !draftFrom) {
+      draftFrom = iso;
+      draftTo = '';
+      pickingEnd = true;
+    } else {
+      draftTo = iso;
+      if (draftTo < draftFrom) {
+        const t = draftFrom;
+        draftFrom = draftTo;
+        draftTo = t;
+      }
+      pickingEnd = false;
+    }
+    renderPicker();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.classList.contains('hidden')) closePicker();
+  });
+  window.addEventListener('resize', () => {
+    if (!panel.classList.contains('hidden')) placePanel();
+  });
+
+  syncTrigger();
+})();

@@ -94,12 +94,15 @@
           <option value="pending">跟進尚未完成</option>
         </select>
       </label>
-      <label id="fromWrap">由
-        <input id="from" type="date" />
-      </label>
-      <label id="toWrap">至
-        <input id="to" type="date" />
-      </label>
+      <div class="range-field" id="fromWrap">
+        <span class="range-caption">日期範圍</span>
+        <button type="button" class="range-trigger" id="rangeTrigger" aria-haspopup="dialog" aria-expanded="false">
+          <span id="rangeTriggerText">選擇日期</span>
+        </button>
+        <input id="from" type="hidden" />
+        <input id="to" type="hidden" />
+        <span id="toWrap" hidden></span>
+      </div>
       
       <div class="col-picker" id="colPickerWrap">
         <button type="button" class="btn" id="colPickerBtn">顯示欄位</button>
@@ -122,6 +125,38 @@
       <span class="foot-note">Live Yahoo · hist=取消 WO · B=相對最新收 · 1H 跟進 · watchlist 每 ISO 周一重置</span>
     </footer>
   </div>
+  <div class="drp-backdrop hidden" id="drpBackdrop"></div>
+  <div class="drp hidden" id="drp" role="dialog" aria-modal="true" aria-label="選擇日期範圍">
+    <aside class="drp-presets" id="drpPresets">
+      <button type="button" data-preset="today">今日</button>
+      <button type="button" data-preset="yesterday">昨日</button>
+      <button type="button" data-preset="thisWeek">本週</button>
+      <button type="button" data-preset="lastWeek">上週</button>
+      <button type="button" data-preset="thisMonth">本月</button>
+      <button type="button" data-preset="lastMonth">上月</button>
+      <button type="button" data-preset="thisYear">今年</button>
+      <button type="button" data-preset="lastYear">去年</button>
+      <button type="button" data-preset="all">全部</button>
+    </aside>
+    <div class="drp-main">
+      <div class="drp-cals">
+        <section class="drp-cal" id="drpCalLeft"></section>
+        <section class="drp-cal" id="drpCalRight"></section>
+      </div>
+      <footer class="drp-foot">
+        <div class="drp-range">
+          <span class="drp-date" id="drpStartLabel">—</span>
+          <span class="drp-dash">–</span>
+          <span class="drp-date" id="drpEndLabel">—</span>
+        </div>
+        <div class="drp-actions">
+          <button type="button" class="drp-cancel" id="drpCancel">取消</button>
+          <button type="button" class="drp-apply" id="drpApply">套用</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 
 
@@ -130,5 +165,6 @@
     <div class="chart-cap"></div>
     <img alt="放大圖">
   </div>
+
 </body>
 </html>
