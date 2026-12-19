@@ -268,6 +268,85 @@ def structure_follow_up(df_1h: pd.DataFrame, start_i: int, extreme_price: float,
     return out
 
 
+def structure_until(df_1h: pd.DataFrame, start_i: int, ref_price: float, bullish: bool, end_i: int) -> dict[str, Any]:
+    """Same 3-bar swing and break rules as structure_follow_up, limited to bars <= end_i.
+
+    Returns the swing index (p1 = HL/LH) and the break index (p2 = HH/LL).
+    """
+    out = {"ok": False, "p1": None, "p2": None}
+    if start_i >= len(df_1h) or start_i > end_i:
+        return out
+    highs = df_1h["High"].values
+    lows = df_1h["Low"].values
+    hl_mid = None
+    hl_confirm = None
+    inter_ext = None
+    last_confirm = min(end_i, len(df_1h) - 1)
+    for confirm_i in range(max(start_i + 1, 2), last_confirm + 1):
+        mid = confirm_i - 1
+        if mid < start_i:
+            continue
+        if hl_mid is None:
+            l_m, l_l, l_r = float(lows[mid]), float(lows[mid - 1]), float(lows[confirm_i])
+            h_m, h_l, h_r = float(highs[mid]), float(highs[mid - 1]), float(highs[confirm_i])
+            if bullish and l_m < l_l and l_m < l_r and l_m > ref_price:
+                hl_mid = mid
+                hl_confirm = confirm_i
+                inter_ext = float(np.max(highs[start_i : mid + 1]))
+            elif (not bullish) and h_m > h_l and h_m > h_r and h_m < ref_price:
+                hl_mid = mid
+                hl_confirm = confirm_i
+                inter_ext = float(np.min(lows[start_i : mid + 1]))
+            continue
+        if confirm_i <= hl_confirm:
+            continue
+        if bullish and float(highs[confirm_i]) >= inter_ext:
+            out.update(ok=True, p1=hl_mid, p2=confirm_i)
+            return out
+        if (not bullish) and float(lows[confirm_i]) <= inter_ext:
+            out.update(ok=True, p1=hl_mid, p2=confirm_i)
+            return out
+    if hl_mid is not None:
+        out["p1"] = hl_mid
+    return out
+
+
+def double_structure(df_1h: pd.DataFrame, first: dict[str, Any], bullish: bool, end_i: int) -> dict[str, Any]:
+    """Repeat the structure once after the first HH/LL.
+
+    Search starts on the bar after the first break. The second HL must be higher
+    than the first HL (bearish: second LH lower than the first LH).
+    """
+    if not first.get("ok"):
+        return {"ok": False, "p1": None, "p2": None}
+    p1 = first["p1"]
+    ref = float(df_1h["Low"].iloc[p1]) if bullish else float(df_1h["High"].iloc[p1])
+    return structure_until(df_1h, first["p2"] + 1, ref, bullish, end_i)
+
+
+def impulse_done_by(df_1h: pd.DataFrame, start_i: int, end_i: int, extreme_price: float, bullish: bool, atr: float) -> bool:
+    """Existing impulse rule, but it must be satisfied on a bar <= end_i."""
+    for e in range(start_i, min(end_i, len(df_1h) - 1) + 1):
+        if impulse_ok(df_1h.iloc[start_i : e + 1], extreme_price, bullish, atr):
+            return True
+    return False
+
+
+def week_bounds_1h(df_1h: pd.DataFrame, touch: date) -> tuple[int, bool]:
+    """Last 1H bar whose HKT date is on/before the touch week's Sunday, and whether that week is over."""
+    sunday = week_end_sunday(touch)
+    hk = df_1h.index
+    if getattr(hk, "tz", None) is None:
+        hk = hk.tz_localize("UTC")
+    hk = hk.tz_convert(HK)
+    last = -1
+    for i, ts in enumerate(hk):
+        if ts.date() <= sunday:
+            last = i
+    over = len(hk) > 0 and hk[-1].date() > sunday
+    return last, over
+
+
 def _fmt_ts(ts) -> str:
     t = pd.Timestamp(ts)
     if t.tzinfo is None:
@@ -287,6 +366,9 @@ def annotate_events(events: list[dict], df_d: pd.DataFrame, df_1h: pd.DataFrame 
         "follow_pending": "",
         "sw1_time": "",
         "sw2_time": "",
+        "double_structure": "",
+        "sw3_time": "",
+        "sw4_time": "",
         "follow_error": err or "",
     }
     dates = [ts.date() for ts in df_d.index]
@@ -317,25 +399,41 @@ def annotate_events(events: list[dict], df_d: pd.DataFrame, df_1h: pd.DataFrame 
             r["follow_error"] = "extreme not found on 1h"
             continue
         start_i = ext_i + 1
-        end_i = min(start_i + FOLLOW_BARS_1H - 1, len(df_1h) - 1)
         if start_i >= len(df_1h):
             r["follow_pending"] = "true"
             r["impulse_ok"] = "false"
             r["structure_ok"] = "false"
             r["follow_up_ok"] = "false"
+            r["double_structure"] = "未完"
             continue
-        window = df_1h.iloc[start_i : end_i + 1]
+        # Follow-ups must finish within 48 1H bars after the extreme AND inside the
+        # touch week (Monday-Sunday, HKT dates).
+        end48 = min(start_i + FOLLOW_BARS_1H - 1, len(df_1h) - 1)
+        week_last, week_over = week_bounds_1h(df_1h, d)
+        limit = min(end48, week_last)
+        window_complete = end48 >= start_i + FOLLOW_BARS_1H - 1
+        can_continue = (not week_over) and (not window_complete)
         atr = float(df_1h["ATR"].iloc[ext_i]) if ext_i < len(df_1h) else float("nan")
         if np.isnan(atr) and start_i < len(df_1h):
             atr = float(df_1h["ATR"].iloc[start_i])
-        imp = impulse_ok(window, ext["extreme_price"], bull, atr)
-        st = structure_follow_up(df_1h, start_i, ext["extreme_price"], bull)
-        pending = (not st["window_complete"]) and (not st["structure_ok"])
+        ep = ext["extreme_price"]
+        imp = impulse_done_by(df_1h, start_i, limit, ep, bull, atr) if limit >= start_i else False
+        st = structure_until(df_1h, start_i, ep, bull, limit)
+        pending = can_continue and (not st["ok"])
         r["impulse_ok"] = "true" if imp else "false"
-        r["structure_ok"] = "true" if st["structure_ok"] else "false"
+        r["structure_ok"] = "true" if st["ok"] else "false"
         # follow_up_ok requires both gates, counted separately above.
-        r["follow_up_ok"] = "true" if (imp and st["structure_ok"]) else "false"
+        r["follow_up_ok"] = "true" if (imp and st["ok"]) else "false"
         r["follow_pending"] = "true" if pending else "false"
-        r["sw1_time"] = st["sw1_time"]
-        r["sw2_time"] = st["sw2_time"]
+        r["sw1_time"] = _fmt_ts(df_1h.index[st["p1"]]) if st["p1"] is not None else ""
+        r["sw2_time"] = _fmt_ts(df_1h.index[st["p2"]]) if st["ok"] else ""
+        dbl = double_structure(df_1h, st, bull, limit)
+        if dbl["ok"]:
+            r["double_structure"] = "有"
+            r["sw3_time"] = _fmt_ts(df_1h.index[dbl["p1"]])
+            r["sw4_time"] = _fmt_ts(df_1h.index[dbl["p2"]])
+        else:
+            r["double_structure"] = "未完" if can_continue else "冇"
+            r["sw3_time"] = ""
+            r["sw4_time"] = ""
         r["follow_error"] = ""

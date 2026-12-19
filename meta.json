@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T02:38:58+08:00",
+  "updated_at": "2026-12-20T03:17:01+08:00",
   "asof": "2026-12-19",
   "touch_start": "2026-09-19",
   "touch_end": "2026-12-20",
@@ -15,7 +15,7 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 320,
+  "hist_follow_up_ok": 236,
   "new_follow_ups": [],
   "follow_seeded": false,
   "follow_evaluated": 341

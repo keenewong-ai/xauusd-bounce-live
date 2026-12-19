@@ -30,7 +30,7 @@ document.addEventListener('keydown', (ev) => {
   if (box) box.classList.add('hidden');
 });
 
-const COLS_HIST = ['symbol','id','date','weekday_hk','weekday_ny','source','side','level_top','level_bot','touch_price','wo','fwd_1_high','fwd_1_low','fwd_3_high','fwd_3_low','fwd_5_high','fwd_5_low','bounce_atr','bounce_ok','extreme_price','extreme_date','impulse_ok','structure_ok','follow_up_ok','follow_pending','sw1_time','sw2_time','follow_error'];
+const COLS_HIST = ['symbol','id','date','weekday_hk','weekday_ny','source','side','level_top','level_bot','touch_price','wo','fwd_1_high','fwd_1_low','fwd_3_high','fwd_3_low','fwd_5_high','fwd_5_low','bounce_atr','bounce_ok','extreme_price','extreme_date','impulse_ok','structure_ok','follow_up_ok','follow_pending','sw1_time','sw2_time','double_structure','sw3_time','sw4_time','follow_error'];
 const COLS_LEVELS = ['symbol','id','asof_date','source','side','level_top','level_bot','spot_close','confirm_date','dist_to_spot','wo','wo_id'];
 
 let view = 'hist';
@@ -86,6 +86,13 @@ function flagLabel(v, pending) {
   if (pending) return '未完';
   if (v === '' || v == null) return '—';
   return '無';
+}
+
+function doubleLabel(r) {
+  const v = String(r.double_structure ?? '').trim();
+  if (!v) return '—';
+  if (v === '無') return '冇';
+  return v;
 }
 
 function shortTs(s) {
@@ -174,6 +181,9 @@ function normalizeHist(parsed) {
     follow_pending: r.follow_pending || '',
     sw1_time: r.sw1_time || '',
     sw2_time: r.sw2_time || '',
+    double_structure: r.double_structure || '',
+    sw3_time: r.sw3_time || '',
+    sw4_time: r.sw4_time || '',
     follow_error: r.follow_error || ''
   }));
 }
@@ -352,6 +362,7 @@ const HIST_COLS = [
   { key: 'extreme_date', label: '極點日', filter: 'select' },
   { key: 'impulse', label: '明顯跟進', filter: 'select' },
   { key: 'structure', label: '結構跟進', filter: 'select' },
+  { key: 'double', label: '雙重結構跟進', filter: 'select' },
   { key: 'sw1', label: 'HL／LH', filter: 'text' },
   { key: 'sw2', label: 'HH／LL', filter: 'text' },
   { key: 'chart_daily', label: '日線圖', chart: true },
@@ -391,6 +402,7 @@ function cellValue(r, key) {
   if (key === 'extreme_date') return r.extreme_date || '—';
   if (key === 'impulse') return flagLabel(r.impulse_ok, isPending(r.follow_pending));
   if (key === 'structure') return flagLabel(r.follow_up_ok || r.structure_ok, isPending(r.follow_pending));
+  if (key === 'double') return doubleLabel(r);
   if (key === 'sw1') return shortTs(r.sw1_time);
   if (key === 'sw2') return shortTs(r.sw2_time);
   if (key === 'asof') return r.asof_date || '—';

@@ -25,7 +25,7 @@ import yfinance as yf
 from follow_up import annotate_events, load_yahoo_1h
 
 TAIPEI = ZoneInfo("Asia/Taipei")
-SITE_DIR = Path("/workspace/bounce-live")
+SITE_DIR = Path(__file__).resolve().parent
 STATE_DIR = SITE_DIR / "state"
 LOOKBACK = 25
 ATR_LEN = 14
@@ -62,7 +62,7 @@ HEADER_A = [
     "bounce_atr", "bounce_ok",
     "extreme_price", "extreme_date",
     "impulse_ok", "structure_ok", "follow_up_ok", "follow_pending",
-    "sw1_time", "sw2_time", "follow_error",
+    "sw1_time", "sw2_time", "double_structure", "sw3_time", "sw4_time", "follow_error",
 ]
 
 HEADER_B = [

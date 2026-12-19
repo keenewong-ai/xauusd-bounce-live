@@ -371,7 +371,8 @@ def draw_1h(r: dict, hourly_utc: pd.DataFrame, warn) -> Path:
 
     hkt_index = list(h.index)
     pos_all = {ts.strftime("%Y-%m-%d %H:%M"): i for i, ts in enumerate(hkt_index)}
-    for label_ts in (parse_hkt(r.get("sw1_time")), parse_hkt(r.get("sw2_time"))):
+    for label_ts in (parse_hkt(r.get("sw1_time")), parse_hkt(r.get("sw2_time")),
+                     parse_hkt(r.get("sw3_time")), parse_hkt(r.get("sw4_time"))):
         j = _index_of(pos_all, label_ts)
         if j is None:
             continue
@@ -421,7 +422,7 @@ def draw_1h(r: dict, hourly_utc: pd.DataFrame, warn) -> Path:
             arrowprops=dict(arrowstyle="->", color="#9f1239"),
         )
 
-    def mark(ts, label, color, high, dy):
+    def mark(ts, label, color, high, dy, dx=6):
         i = _index_of(pos, ts)
         if i is None:
             return
@@ -431,18 +432,50 @@ def draw_1h(r: dict, hourly_utc: pd.DataFrame, warn) -> Path:
         ax.annotate(
             f"{label} {fmt_px(y)}\n{stamp} HKT",
             xy=(i, y),
-            xytext=(min(i + 6, n + 8), y + dy * 1.3),
+            xytext=(max(min(i + dx, n + 8), 0), y + dy * 1.3),
             fontsize=8,
             color=color,
             arrowprops=dict(arrowstyle="->", color=color),
         )
 
+    dbl = r.get("double_structure") == "有" and r.get("sw3_time") and r.get("sw4_time")
+    def mark2(ts, label, color, high, dy, marker):
+        i = _index_of(pos, ts)
+        if i is None:
+            return
+        y = float(w["High"].iloc[i] if high else w["Low"].iloc[i])
+        ax.scatter([i], [y], marker=marker, s=46, color=color, zorder=5, edgecolors="black", linewidths=0.6)
+        stamp = w.index[i].strftime("%m-%d %H:%M")
+        # Put the second-structure labels on the side with more free room.
+        dx = 3 if i < n * 0.6 else -12
+        ax.annotate(
+            f"{label} {fmt_px(y)}\n{stamp} HKT",
+            xy=(i, y),
+            xytext=(max(min(i + dx, n + 8), 0), y + dy * 1.3),
+            fontsize=8,
+            color=color,
+            arrowprops=dict(arrowstyle="->", color=color),
+            bbox=dict(facecolor="white", edgecolor="none", alpha=0.75, pad=0.8),
+        )
+
     if bull:
-        mark(parse_hkt(r.get("sw1_time")), "HL", "#1d4ed8", False, -span * 0.10)
-        mark(parse_hkt(r.get("sw2_time")), "HH", "#047857", True, span * 0.08)
+        mark(parse_hkt(r.get("sw1_time")), "HL1" if dbl else "HL", "#1d4ed8", False, -span * 0.10)
+        mark(parse_hkt(r.get("sw2_time")), "HH1" if dbl else "HH", "#047857", True, span * 0.08, -11 if dbl else 6)
     else:
-        mark(parse_hkt(r.get("sw1_time")), "LH", "#1d4ed8", True, span * 0.08)
-        mark(parse_hkt(r.get("sw2_time")), "LL", "#6d28d9", False, -span * 0.10)
+        mark(parse_hkt(r.get("sw1_time")), "LH1" if dbl else "LH", "#1d4ed8", True, span * 0.08)
+        mark(parse_hkt(r.get("sw2_time")), "LL1" if dbl else "LL", "#6d28d9", False, -span * 0.10, -11 if dbl else 6)
+    if dbl:
+        # Second structure: square / diamond markers in orange and pink.
+        if bull:
+            mark2(parse_hkt(r.get("sw3_time")), "HL2", "#ea580c", False, -span * 0.10, "s")
+            mark2(parse_hkt(r.get("sw4_time")), "HH2", "#be185d", True, span * 0.08, "D")
+        else:
+            mark2(parse_hkt(r.get("sw3_time")), "LH2", "#ea580c", True, span * 0.11, "s")
+            mark2(parse_hkt(r.get("sw4_time")), "LL2", "#be185d", False, -span * 0.17, "D")
+        ax.text(
+            0.99, 0.02, "雙重結構跟進：有", transform=ax.transAxes, ha="right", va="bottom", fontsize=10,
+            color="#111", bbox=dict(facecolor="#fef9c3", edgecolor="#ca8a04", pad=3), zorder=6,
+        )
 
     # Same bounce cause as the daily chart: swing line or FVG zone.
     formed = formed_date(r["id"])
