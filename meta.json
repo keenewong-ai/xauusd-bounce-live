@@ -1,27 +1,25 @@
 {
-  "updated_at": "2026-12-21T23:54:53+08:00",
+  "updated_at": "2026-12-22T03:47:16+08:00",
   "asof": "2026-12-21",
-  "touch_start": "2026-09-20",
-  "touch_end": "2026-12-21",
+  "touch_start": "2026-09-21",
+  "touch_end": "2026-12-22",
   "week_id": "2026-12-21",
   "hist_rows": 517,
   "hist_bounce_ok": 345,
-  "levels_rows": 89,
+  "levels_rows": 90,
   "new_bounces": [
     {
-      "id": "NZDUSD-SL-20261211",
-      "symbol": "NZDUSD",
-      "date": "2026-12-15",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "0.5346278548",
-      "bounce_atr": "0.00260216"
+      "id": "BTCUSD-FVG-B-20260919",
+      "symbol": "BTCUSD",
+      "date": "2026-10-08",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "80814.9375",
+      "bounce_atr": "3434.28125"
     }
   ],
   "week_reset": false,
-  "symbols_added": [
-    "NZDUSD"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
