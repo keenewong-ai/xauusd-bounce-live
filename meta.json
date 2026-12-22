@@ -1,22 +1,73 @@
 {
-  "updated_at": "2026-12-22T23:51:59+08:00",
+  "updated_at": "2026-12-23T03:56:06+08:00",
   "asof": "2026-12-22",
-  "touch_start": "2026-09-21",
-  "touch_end": "2026-12-22",
+  "touch_start": "2026-09-22",
+  "touch_end": "2026-12-23",
   "week_id": "2026-12-21",
-  "hist_rows": 521,
-  "hist_bounce_ok": 345,
-  "levels_rows": 91,
-  "new_bounces": [],
+  "hist_rows": 512,
+  "hist_bounce_ok": 339,
+  "levels_rows": 92,
+  "new_bounces": [
+    {
+      "id": "GBPUSD-FVG-S-20260918",
+      "symbol": "GBPUSD",
+      "date": "2026-09-22",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "1.337792635",
+      "bounce_atr": "0.0174515247"
+    },
+    {
+      "id": "HK50-FVG-S-20260910",
+      "symbol": "HK50",
+      "date": "2026-09-22",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "25021.810546875",
+      "bounce_atr": "746.25"
+    },
+    {
+      "id": "HK50-FVG-S-20260911",
+      "symbol": "HK50",
+      "date": "2026-09-22",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "24851.1796875",
+      "bounce_atr": "575.619140625"
+    },
+    {
+      "id": "NZDJPY-FVG-S-20260909",
+      "symbol": "NZDJPY",
+      "date": "2026-09-22",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "90.1299972534",
+      "bounce_atr": "1.4430007935"
+    },
+    {
+      "id": "USDCHF-FVG-B-20260918",
+      "symbol": "USDCHF",
+      "date": "2026-09-22",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "0.8223999739",
+      "bounce_atr": "0.0127500296"
+    }
+  ],
   "week_reset": false,
-  "symbols_added": [],
+  "symbols_added": [
+    "GBPUSD",
+    "HK50",
+    "NZDJPY",
+    "USDCHF"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 239,
+  "hist_follow_up_ok": 234,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 345
+  "follow_evaluated": 339
 }
