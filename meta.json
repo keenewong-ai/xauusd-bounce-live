@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-23T11:48:16+08:00",
+  "updated_at": "2026-12-23T15:50:14+08:00",
   "asof": "2026-12-23",
   "touch_start": "2026-09-22",
   "touch_end": "2026-12-23",
   "week_id": "2026-12-21",
-  "hist_rows": 517,
-  "hist_bounce_ok": 339,
-  "levels_rows": 98,
+  "hist_rows": 519,
+  "hist_bounce_ok": 340,
+  "levels_rows": 97,
   "new_bounces": [
     {
-      "id": "NZDCAD-SH-20261216",
-      "symbol": "NZDCAD",
-      "date": "2026-12-18",
+      "id": "BTCUSD-SH-20261213",
+      "symbol": "BTCUSD",
+      "date": "2026-12-22",
       "source": "swing",
       "side": "sh",
-      "touch_price": "0.773064971",
-      "bounce_atr": "0.0035649538"
+      "touch_price": "48661.09765625",
+      "bounce_atr": "1929.359375"
     }
   ],
   "week_reset": false,
