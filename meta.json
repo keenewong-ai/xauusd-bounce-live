@@ -1,13 +1,23 @@
 {
-  "updated_at": "2026-12-23T07:56:15+08:00",
-  "asof": "2026-12-22",
+  "updated_at": "2026-12-23T11:48:16+08:00",
+  "asof": "2026-12-23",
   "touch_start": "2026-09-22",
   "touch_end": "2026-12-23",
   "week_id": "2026-12-21",
-  "hist_rows": 513,
-  "hist_bounce_ok": 338,
-  "levels_rows": 93,
-  "new_bounces": [],
+  "hist_rows": 517,
+  "hist_bounce_ok": 339,
+  "levels_rows": 98,
+  "new_bounces": [
+    {
+      "id": "NZDCAD-SH-20261216",
+      "symbol": "NZDCAD",
+      "date": "2026-12-18",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "0.773064971",
+      "bounce_atr": "0.0035649538"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -15,8 +25,8 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 233,
+  "hist_follow_up_ok": 234,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 338
+  "follow_evaluated": 339
 }
