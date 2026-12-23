@@ -1,13 +1,23 @@
 {
-  "updated_at": "2026-12-23T23:47:53+08:00",
+  "updated_at": "2026-12-24T03:57:09+08:00",
   "asof": "2026-12-23",
-  "touch_start": "2026-09-22",
-  "touch_end": "2026-12-23",
+  "touch_start": "2026-09-23",
+  "touch_end": "2026-12-24",
   "week_id": "2026-12-21",
-  "hist_rows": 520,
-  "hist_bounce_ok": 340,
-  "levels_rows": 93,
-  "new_bounces": [],
+  "hist_rows": 500,
+  "hist_bounce_ok": 326,
+  "levels_rows": 97,
+  "new_bounces": [
+    {
+      "id": "GBPUSD-FVG-S-20260918",
+      "symbol": "GBPUSD",
+      "date": "2026-10-20",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "1.337792635",
+      "bounce_atr": "0.007032156"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -15,20 +25,8 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 235,
-  "new_follow_ups": [
-    {
-      "id": "BTCUSD-SH-20261213",
-      "symbol": "BTCUSD",
-      "date": "2026-12-22",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "49483.32421875",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-23 11:00 HKT",
-      "sw2_time": "2026-12-23 22:00 HKT"
-    }
-  ],
+  "hist_follow_up_ok": 225,
+  "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 340
+  "follow_evaluated": 326
 }
