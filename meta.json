@@ -1,46 +1,46 @@
 {
-  "updated_at": "2026-12-24T07:54:58+08:00",
-  "asof": "2026-12-23",
+  "updated_at": "2026-12-24T11:56:55+08:00",
+  "asof": "2026-12-24",
   "touch_start": "2026-09-23",
   "touch_end": "2026-12-24",
   "week_id": "2026-12-21",
-  "hist_rows": 497,
-  "hist_bounce_ok": 327,
-  "levels_rows": 102,
+  "hist_rows": 506,
+  "hist_bounce_ok": 328,
+  "levels_rows": 101,
   "new_bounces": [
     {
-      "id": "NZDCHF-SH-20261218",
-      "symbol": "NZDCHF",
+      "id": "XAUUSD-SL-20261202",
+      "symbol": "XAUUSD",
       "date": "2026-12-22",
       "source": "swing",
-      "side": "sh",
-      "touch_price": "0.4656400084",
-      "bounce_atr": "0.0031999946"
+      "side": "sl",
+      "touch_price": "3594.8000488281",
+      "bounce_atr": "56"
     }
   ],
   "week_reset": false,
   "symbols_added": [
-    "NZDCHF"
+    "XAUUSD"
   ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 226,
+  "hist_follow_up_ok": 227,
   "new_follow_ups": [
     {
-      "id": "NZDCHF-SH-20261218",
-      "symbol": "NZDCHF",
+      "id": "XAUUSD-SL-20261202",
+      "symbol": "XAUUSD",
       "date": "2026-12-22",
       "source": "swing",
-      "side": "sh",
-      "extreme_price": "0.4657399952",
+      "side": "sl",
+      "extreme_price": "3583.8999023438",
       "impulse_ok": "true",
-      "sw1_time": "2026-12-23 15:00 HKT",
-      "sw2_time": "2026-12-23 21:00 HKT"
+      "sw1_time": "2026-12-23 01:00 HKT",
+      "sw2_time": "2026-12-24 05:00 HKT"
     }
   ],
   "follow_seeded": false,
-  "follow_evaluated": 327
+  "follow_evaluated": 328
 }
