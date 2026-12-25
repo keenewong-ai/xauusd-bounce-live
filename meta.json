@@ -1,13 +1,23 @@
 {
-  "updated_at": "2026-12-25T07:55:52+08:00",
-  "asof": "2026-12-24",
+  "updated_at": "2026-12-25T11:53:26+08:00",
+  "asof": "2026-12-25",
   "touch_start": "2026-09-24",
   "touch_end": "2026-12-25",
   "week_id": "2026-12-21",
-  "hist_rows": 500,
-  "hist_bounce_ok": 327,
-  "levels_rows": 93,
-  "new_bounces": [],
+  "hist_rows": 501,
+  "hist_bounce_ok": 328,
+  "levels_rows": 104,
+  "new_bounces": [
+    {
+      "id": "GBPUSD-SH-20261218",
+      "symbol": "GBPUSD",
+      "date": "2026-12-24",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "1.2817391157",
+      "bounce_atr": "0.0045346022"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -15,8 +25,20 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 225,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 226,
+  "new_follow_ups": [
+    {
+      "id": "GBPUSD-SH-20261218",
+      "symbol": "GBPUSD",
+      "date": "2026-12-24",
+      "source": "swing",
+      "side": "sh",
+      "extreme_price": "1.2822813988",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-25 02:00 HKT",
+      "sw2_time": "2026-12-25 04:00 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 326
+  "follow_evaluated": 327
 }
