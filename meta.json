@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T15:48:34+08:00",
+  "updated_at": "2026-12-26T19:49:38+08:00",
   "asof": "2026-12-26",
   "touch_start": "2026-09-25",
   "touch_end": "2026-12-26",
@@ -16,19 +16,7 @@
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
   "hist_follow_up_ok": 223,
-  "new_follow_ups": [
-    {
-      "id": "BTCUSD-SH-20261213",
-      "symbol": "BTCUSD",
-      "date": "2026-12-22",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "50651.15625",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-26 00:00 HKT",
-      "sw2_time": "2026-12-26 11:00 HKT"
-    }
-  ],
+  "new_follow_ups": [],
   "follow_seeded": false,
   "follow_evaluated": 324
 }
