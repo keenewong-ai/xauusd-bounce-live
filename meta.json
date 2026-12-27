@@ -1,22 +1,24 @@
 {
-  "updated_at": "2026-12-27T11:54:48+08:00",
+  "updated_at": "2026-12-27T15:50:22+08:00",
   "asof": "2026-12-27",
   "touch_start": "2026-09-26",
   "touch_end": "2026-12-27",
   "week_id": "2026-12-21",
   "hist_rows": 488,
   "hist_bounce_ok": 317,
-  "levels_rows": 100,
+  "levels_rows": 101,
   "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
-  "errors": [],
+  "errors": [
+    "USDJPY 1h: No 1h data for USDJPY=X"
+  ],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 222,
+  "hist_follow_up_ok": 205,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 317
+  "follow_evaluated": 299
 }
