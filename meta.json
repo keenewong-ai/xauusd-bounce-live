@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T15:50:22+08:00",
+  "updated_at": "2026-12-27T19:48:11+08:00",
   "asof": "2026-12-27",
   "touch_start": "2026-09-26",
   "touch_end": "2026-12-27",
@@ -13,12 +13,10 @@
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
-  "errors": [
-    "USDJPY 1h: No 1h data for USDJPY=X"
-  ],
+  "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 205,
+  "hist_follow_up_ok": 222,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 299
+  "follow_evaluated": 317
 }
