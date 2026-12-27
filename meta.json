@@ -1,15 +1,27 @@
 {
-  "updated_at": "2026-12-27T23:54:53+08:00",
+  "updated_at": "2026-12-28T03:52:07+08:00",
   "asof": "2026-12-27",
-  "touch_start": "2026-09-26",
-  "touch_end": "2026-12-27",
-  "week_id": "2026-12-21",
-  "hist_rows": 488,
-  "hist_bounce_ok": 317,
-  "levels_rows": 101,
-  "new_bounces": [],
-  "week_reset": false,
-  "symbols_added": [],
+  "touch_start": "2026-09-27",
+  "touch_end": "2026-12-28",
+  "week_id": "2026-12-28",
+  "hist_rows": 491,
+  "hist_bounce_ok": 318,
+  "levels_rows": 98,
+  "new_bounces": [
+    {
+      "id": "BTCUSD-FVG-B-20260922",
+      "symbol": "BTCUSD",
+      "date": "2026-09-27",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "85098.0078125",
+      "bounce_atr": "2048.34375"
+    }
+  ],
+  "week_reset": true,
+  "symbols_added": [
+    "BTCUSD"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
@@ -18,5 +30,5 @@
   "hist_follow_up_ok": 222,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 317
+  "follow_evaluated": 318
 }
