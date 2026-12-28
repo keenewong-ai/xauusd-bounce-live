@@ -1,53 +1,52 @@
 {
-  "updated_at": "2026-12-28T11:48:13+08:00",
+  "updated_at": "2026-12-28T15:50:28+08:00",
   "asof": "2026-12-28",
   "touch_start": "2026-09-27",
   "touch_end": "2026-12-28",
   "week_id": "2026-12-28",
-  "hist_rows": 494,
-  "hist_bounce_ok": 321,
-  "levels_rows": 97,
+  "hist_rows": 497,
+  "hist_bounce_ok": 324,
+  "levels_rows": 94,
   "new_bounces": [
     {
-      "id": "GBPUSD-SH-20261218",
-      "symbol": "GBPUSD",
+      "id": "AUDUSD-SH-20261222",
+      "symbol": "AUDUSD",
       "date": "2026-12-24",
       "source": "swing",
       "side": "sh",
-      "touch_price": "1.2817391157",
-      "bounce_atr": "0.0049749613"
+      "touch_price": "0.6512998939",
+      "bounce_atr": "0.0032957792"
     },
     {
-      "id": "GBPUSD-SH-20261222",
-      "symbol": "GBPUSD",
+      "id": "BTCUSD-SH-20261222",
+      "symbol": "BTCUSD",
       "date": "2026-12-24",
       "source": "swing",
       "side": "sh",
-      "touch_price": "1.2810987234",
-      "bounce_atr": "0.004334569"
+      "touch_price": "49483.32421875",
+      "bounce_atr": "1741.37109375"
     },
     {
-      "id": "HK50-SH-20261208",
+      "id": "HK50-SH-20261210",
       "symbol": "HK50",
       "date": "2026-12-23",
       "source": "swing",
       "side": "sh",
-      "touch_price": "22612.599609375",
-      "bounce_atr": "177.25"
+      "touch_price": "22550.900390625",
+      "bounce_atr": "212.669921875"
     }
   ],
   "week_reset": false,
   "symbols_added": [
-    "GBPUSD",
-    "HK50"
+    "AUDUSD"
   ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 225,
+  "hist_follow_up_ok": 228,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 321
+  "follow_evaluated": 324
 }
