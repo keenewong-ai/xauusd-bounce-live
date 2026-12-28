@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-28T19:56:55+08:00",
+  "updated_at": "2026-12-28T23:59:02+08:00",
   "asof": "2026-12-28",
   "touch_start": "2026-09-27",
   "touch_end": "2026-12-28",
   "week_id": "2026-12-28",
   "hist_rows": 497,
-  "hist_bounce_ok": 325,
-  "levels_rows": 94,
+  "hist_bounce_ok": 326,
+  "levels_rows": 95,
   "new_bounces": [
     {
-      "id": "USDCHF-SL-20261222",
-      "symbol": "USDCHF",
+      "id": "USDCAD-SL-20261222",
+      "symbol": "USDCAD",
       "date": "2026-12-24",
       "source": "swing",
       "side": "sl",
-      "touch_price": "0.8627200127",
-      "bounce_atr": "0.0033499599"
+      "touch_price": "1.4333300591",
+      "bounce_atr": "0.0041599274"
     }
   ],
   "week_reset": false,
   "symbols_added": [
-    "USDCHF"
+    "USDCAD"
   ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 229,
+  "hist_follow_up_ok": 230,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 325
+  "follow_evaluated": 326
 }
