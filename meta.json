@@ -1,52 +1,34 @@
 {
-  "updated_at": "2026-12-28T15:50:28+08:00",
+  "updated_at": "2026-12-28T19:56:55+08:00",
   "asof": "2026-12-28",
   "touch_start": "2026-09-27",
   "touch_end": "2026-12-28",
   "week_id": "2026-12-28",
   "hist_rows": 497,
-  "hist_bounce_ok": 324,
+  "hist_bounce_ok": 325,
   "levels_rows": 94,
   "new_bounces": [
     {
-      "id": "AUDUSD-SH-20261222",
-      "symbol": "AUDUSD",
+      "id": "USDCHF-SL-20261222",
+      "symbol": "USDCHF",
       "date": "2026-12-24",
       "source": "swing",
-      "side": "sh",
-      "touch_price": "0.6512998939",
-      "bounce_atr": "0.0032957792"
-    },
-    {
-      "id": "BTCUSD-SH-20261222",
-      "symbol": "BTCUSD",
-      "date": "2026-12-24",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "49483.32421875",
-      "bounce_atr": "1741.37109375"
-    },
-    {
-      "id": "HK50-SH-20261210",
-      "symbol": "HK50",
-      "date": "2026-12-23",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "22550.900390625",
-      "bounce_atr": "212.669921875"
+      "side": "sl",
+      "touch_price": "0.8627200127",
+      "bounce_atr": "0.0033499599"
     }
   ],
   "week_reset": false,
   "symbols_added": [
-    "AUDUSD"
+    "USDCHF"
   ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 228,
+  "hist_follow_up_ok": 229,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 324
+  "follow_evaluated": 325
 }
