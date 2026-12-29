@@ -1,13 +1,50 @@
 {
-  "updated_at": "2026-12-29T23:52:34+08:00",
+  "updated_at": "2026-12-30T03:48:29+08:00",
   "asof": "2026-12-29",
-  "touch_start": "2026-09-28",
-  "touch_end": "2026-12-29",
+  "touch_start": "2026-09-29",
+  "touch_end": "2026-12-30",
   "week_id": "2026-12-28",
-  "hist_rows": 500,
-  "hist_bounce_ok": 328,
-  "levels_rows": 99,
-  "new_bounces": [],
+  "hist_rows": 493,
+  "hist_bounce_ok": 323,
+  "levels_rows": 95,
+  "new_bounces": [
+    {
+      "id": "BTCUSD-FVG-B-20260922",
+      "symbol": "BTCUSD",
+      "date": "2026-09-29",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "85098.0078125",
+      "bounce_atr": "2048.34375"
+    },
+    {
+      "id": "GBPUSD-FVG-S-20260924",
+      "symbol": "GBPUSD",
+      "date": "2026-09-29",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "1.3255742788",
+      "bounce_atr": "0.0073565245"
+    },
+    {
+      "id": "HK50-FVG-S-20260925",
+      "symbol": "HK50",
+      "date": "2026-09-29",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "24537.140625",
+      "bounce_atr": "701.4609375"
+    },
+    {
+      "id": "USDCHF-SL-20261218",
+      "symbol": "USDCHF",
+      "date": "2026-12-22",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "0.8648700118",
+      "bounce_atr": "0.0037299991"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -18,5 +55,5 @@
   "hist_follow_up_ok": 232,
   "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 327
+  "follow_evaluated": 323
 }
