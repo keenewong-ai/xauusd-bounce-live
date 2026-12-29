@@ -1,88 +1,44 @@
 {
-  "updated_at": "2026-12-29T11:57:08+08:00",
+  "updated_at": "2026-12-29T15:52:25+08:00",
   "asof": "2026-12-29",
   "touch_start": "2026-09-28",
   "touch_end": "2026-12-29",
   "week_id": "2026-12-28",
-  "hist_rows": 493,
-  "hist_bounce_ok": 327,
-  "levels_rows": 107,
+  "hist_rows": 494,
+  "hist_bounce_ok": 328,
+  "levels_rows": 109,
   "new_bounces": [
     {
-      "id": "AUDUSD-SH-20261222",
-      "symbol": "AUDUSD",
+      "id": "BTCUSD-SH-20261222",
+      "symbol": "BTCUSD",
       "date": "2026-12-24",
       "source": "swing",
       "side": "sh",
-      "touch_price": "0.6512998939",
-      "bounce_atr": "0.0034636259"
-    },
-    {
-      "id": "HK50-FVG-B-20261223",
-      "symbol": "HK50",
-      "date": "2026-12-28",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "22422.9296875",
-      "bounce_atr": "222.890625"
-    },
-    {
-      "id": "HK50-SH-20261208",
-      "symbol": "HK50",
-      "date": "2026-12-23",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "22612.599609375",
-      "bounce_atr": "281.689453125"
-    },
-    {
-      "id": "HK50-SH-20261210",
-      "symbol": "HK50",
-      "date": "2026-12-23",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "22550.900390625",
-      "bounce_atr": "219.990234375"
-    },
+      "touch_price": "49483.32421875",
+      "bounce_atr": "1801.5546875"
+    }
+  ],
+  "week_reset": false,
+  "symbols_added": [],
+  "seeded_symbols": [],
+  "seeded_bounce_ok": 0,
+  "seeded_bounce_ok_by_symbol": {},
+  "errors": [],
+  "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
+  "hist_follow_up_ok": 232,
+  "new_follow_ups": [
     {
       "id": "NZDCHF-SL-20261222",
       "symbol": "NZDCHF",
       "date": "2026-12-28",
       "source": "swing",
       "side": "sl",
-      "touch_price": "0.4636999965",
-      "bounce_atr": "0.0019000173"
-    },
-    {
-      "id": "USDCAD-SL-20261222",
-      "symbol": "USDCAD",
-      "date": "2026-12-24",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "1.4333300591",
-      "bounce_atr": "0.0040199757"
-    },
-    {
-      "id": "USDCHF-SL-20261222",
-      "symbol": "USDCHF",
-      "date": "2026-12-24",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "0.8627200127",
-      "bounce_atr": "0.0033099651"
+      "extreme_price": "0.4632000029",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-29 09:00 HKT",
+      "sw2_time": "2026-12-29 15:00 HKT"
     }
   ],
-  "week_reset": false,
-  "symbols_added": [
-    "NZDCHF"
-  ],
-  "seeded_symbols": [],
-  "seeded_bounce_ok": 0,
-  "seeded_bounce_ok_by_symbol": {},
-  "errors": [],
-  "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 230,
-  "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 325
+  "follow_evaluated": 327
 }
