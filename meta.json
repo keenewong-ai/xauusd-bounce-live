@@ -1,22 +1,82 @@
 {
-  "updated_at": "2026-12-30T23:55:06+08:00",
+  "updated_at": "2026-12-31T03:49:25+08:00",
   "asof": "2026-12-30",
-  "touch_start": "2026-09-29",
-  "touch_end": "2026-12-30",
+  "touch_start": "2026-09-30",
+  "touch_end": "2026-12-31",
   "week_id": "2026-12-28",
-  "hist_rows": 499,
-  "hist_bounce_ok": 326,
+  "hist_rows": 493,
+  "hist_bounce_ok": 321,
   "levels_rows": 97,
-  "new_bounces": [],
+  "new_bounces": [
+    {
+      "id": "BTCUSD-FVG-B-20260922",
+      "symbol": "BTCUSD",
+      "date": "2026-09-30",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "85098.0078125",
+      "bounce_atr": "2048.34375"
+    },
+    {
+      "id": "GBPUSD-FVG-S-20260924",
+      "symbol": "GBPUSD",
+      "date": "2026-09-30",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "1.3255742788",
+      "bounce_atr": "0.0073565245"
+    },
+    {
+      "id": "HK50-FVG-S-20260925",
+      "symbol": "HK50",
+      "date": "2026-09-30",
+      "source": "fvg",
+      "side": "sell",
+      "touch_price": "24537.140625",
+      "bounce_atr": "800"
+    },
+    {
+      "id": "NZDCAD-SH-20261224",
+      "symbol": "NZDCAD",
+      "date": "2026-12-29",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "0.7736539841",
+      "bounce_atr": "0.0026239753"
+    },
+    {
+      "id": "NZDJPY-SH-20261222",
+      "symbol": "NZDJPY",
+      "date": "2026-12-24",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "87.1340026855",
+      "bounce_atr": "0.3700027466"
+    }
+  ],
   "week_reset": false,
-  "symbols_added": [],
+  "symbols_added": [
+    "NZDJPY"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 235,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 230,
+  "new_follow_ups": [
+    {
+      "id": "NZDCAD-SH-20261224",
+      "symbol": "NZDCAD",
+      "date": "2026-12-29",
+      "source": "swing",
+      "side": "sh",
+      "extreme_price": "0.7748600245",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-30 13:00 HKT",
+      "sw2_time": "2026-12-30 15:00 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 326
+  "follow_evaluated": 321
 }
