@@ -1,22 +1,94 @@
 {
-  "updated_at": "2026-12-30T07:49:27+08:00",
-  "asof": "2026-12-29",
+  "updated_at": "2026-12-30T11:55:34+08:00",
+  "asof": "2026-12-30",
   "touch_start": "2026-09-29",
   "touch_end": "2026-12-30",
   "week_id": "2026-12-28",
-  "hist_rows": 490,
-  "hist_bounce_ok": 323,
-  "levels_rows": 100,
-  "new_bounces": [],
+  "hist_rows": 497,
+  "hist_bounce_ok": 328,
+  "levels_rows": 99,
+  "new_bounces": [
+    {
+      "id": "HK50-FVG-B-20261223",
+      "symbol": "HK50",
+      "date": "2026-12-28",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "22422.9296875",
+      "bounce_atr": "371.599609375"
+    },
+    {
+      "id": "HK50-FVG-B-20261224",
+      "symbol": "HK50",
+      "date": "2026-12-28",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "22512.2890625",
+      "bounce_atr": "282.240234375"
+    },
+    {
+      "id": "JPN225-FVG-B-20261218",
+      "symbol": "JPN225",
+      "date": "2026-12-25",
+      "source": "fvg",
+      "side": "buy",
+      "touch_price": "60168.12890625",
+      "bounce_atr": "986.9296875"
+    },
+    {
+      "id": "JPN225-SL-20261223",
+      "symbol": "JPN225",
+      "date": "2026-12-25",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "60182.4609375",
+      "bounce_atr": "972.59765625"
+    },
+    {
+      "id": "NZDCAD-SH-20261221",
+      "symbol": "NZDCAD",
+      "date": "2026-12-29",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "0.7738400102",
+      "bounce_atr": "0.0023500323"
+    }
+  ],
   "week_reset": false,
-  "symbols_added": [],
+  "symbols_added": [
+    "JPN225",
+    "NZDCAD"
+  ],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 232,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 234,
+  "new_follow_ups": [
+    {
+      "id": "HK50-FVG-B-20261223",
+      "symbol": "HK50",
+      "date": "2026-12-28",
+      "source": "fvg",
+      "side": "buy",
+      "extreme_price": "22330.91015625",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-30 09:30 HKT",
+      "sw2_time": "2026-12-30 11:30 HKT"
+    },
+    {
+      "id": "HK50-FVG-B-20261224",
+      "symbol": "HK50",
+      "date": "2026-12-28",
+      "source": "fvg",
+      "side": "buy",
+      "extreme_price": "22330.91015625",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-30 09:30 HKT",
+      "sw2_time": "2026-12-30 11:30 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 323
+  "follow_evaluated": 327
 }
