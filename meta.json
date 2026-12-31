@@ -1,74 +1,22 @@
 {
-  "updated_at": "2027-01-01T03:48:45+08:00",
+  "updated_at": "2027-01-01T07:52:14+08:00",
   "asof": "2026-12-31",
   "touch_start": "2026-10-01",
   "touch_end": "2027-01-01",
   "week_id": "2026-12-28",
-  "hist_rows": 495,
-  "hist_bounce_ok": 327,
-  "levels_rows": 91,
-  "new_bounces": [
-    {
-      "id": "BTCUSD-FVG-B-20260922",
-      "symbol": "BTCUSD",
-      "date": "2026-10-01",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "85098.0078125",
-      "bounce_atr": "2048.34375"
-    },
-    {
-      "id": "GBPUSD-FVG-S-20260924",
-      "symbol": "GBPUSD",
-      "date": "2026-10-01",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "1.3255742788",
-      "bounce_atr": "0.0073565245"
-    },
-    {
-      "id": "USDJPY-FVG-B-20261229",
-      "symbol": "USDJPY",
-      "date": "2026-12-30",
-      "source": "fvg",
-      "side": "buy",
-      "touch_price": "162.5520019531",
-      "bounce_atr": "0.3930053711"
-    },
-    {
-      "id": "XAUUSD-FVG-S-20260929",
-      "symbol": "XAUUSD",
-      "date": "2026-10-01",
-      "source": "fvg",
-      "side": "sell",
-      "touch_price": "4218.1000976562",
-      "bounce_atr": "126.9001464844"
-    }
-  ],
+  "hist_rows": 494,
+  "hist_bounce_ok": 325,
+  "levels_rows": 94,
+  "new_bounces": [],
   "week_reset": false,
-  "symbols_added": [
-    "USDJPY",
-    "XAUUSD"
-  ],
+  "symbols_added": [],
   "seeded_symbols": [],
   "seeded_bounce_ok": 0,
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 235,
-  "new_follow_ups": [
-    {
-      "id": "USDJPY-FVG-B-20261229",
-      "symbol": "USDJPY",
-      "date": "2026-12-30",
-      "source": "fvg",
-      "side": "buy",
-      "extreme_price": "162.1190032959",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-30 15:00 HKT",
-      "sw2_time": "2026-12-30 21:00 HKT"
-    }
-  ],
+  "hist_follow_up_ok": 233,
+  "new_follow_ups": [],
   "follow_seeded": false,
-  "follow_evaluated": 325
+  "follow_evaluated": 323
 }
