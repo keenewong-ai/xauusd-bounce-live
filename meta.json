@@ -1,39 +1,30 @@
 {
-  "updated_at": "2027-01-01T11:54:34+08:00",
+  "updated_at": "2027-01-01T15:53:37+08:00",
   "asof": "2027-01-01",
   "touch_start": "2026-10-01",
   "touch_end": "2027-01-01",
   "week_id": "2026-12-28",
-  "hist_rows": 491,
-  "hist_bounce_ok": 327,
-  "levels_rows": 108,
+  "hist_rows": 493,
+  "hist_bounce_ok": 329,
+  "levels_rows": 104,
   "new_bounces": [
     {
-      "id": "EURNZD-SL-20261030",
-      "symbol": "EURNZD",
-      "date": "2026-12-30",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "1.977699995",
-      "bounce_atr": "0.0095100403"
-    },
-    {
-      "id": "EURNZD-SL-20261224",
-      "symbol": "EURNZD",
-      "date": "2026-12-29",
-      "source": "swing",
-      "side": "sl",
-      "touch_price": "1.9818999767",
-      "bounce_atr": "0.0053100586"
-    },
-    {
-      "id": "NZDCHF-SL-20261228",
-      "symbol": "NZDCHF",
+      "id": "BTCUSD-SH-20261209",
+      "symbol": "BTCUSD",
       "date": "2026-12-31",
       "source": "swing",
-      "side": "sl",
-      "touch_price": "0.4632000029",
-      "bounce_atr": "0.0020000041"
+      "side": "sh",
+      "touch_price": "51023.44921875",
+      "bounce_atr": "1962.515625"
+    },
+    {
+      "id": "BTCUSD-SH-20261225",
+      "symbol": "BTCUSD",
+      "date": "2026-12-31",
+      "source": "swing",
+      "side": "sh",
+      "touch_price": "50651.15625",
+      "bounce_atr": "1590.22265625"
     }
   ],
   "week_reset": false,
@@ -43,42 +34,31 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 235,
+  "hist_follow_up_ok": 237,
   "new_follow_ups": [
     {
-      "id": "EURNZD-SL-20261030",
-      "symbol": "EURNZD",
-      "date": "2026-12-30",
-      "source": "swing",
-      "side": "sl",
-      "extreme_price": "1.9758000374",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-30 13:00 HKT",
-      "sw2_time": "2026-12-30 15:00 HKT"
-    },
-    {
-      "id": "EURNZD-SL-20261224",
-      "symbol": "EURNZD",
-      "date": "2026-12-29",
-      "source": "swing",
-      "side": "sl",
-      "extreme_price": "1.9758000374",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-30 13:00 HKT",
-      "sw2_time": "2026-12-30 15:00 HKT"
-    },
-    {
-      "id": "NZDCHF-SL-20261228",
-      "symbol": "NZDCHF",
+      "id": "BTCUSD-SH-20261209",
+      "symbol": "BTCUSD",
       "date": "2026-12-31",
       "source": "swing",
-      "side": "sl",
-      "extreme_price": "0.4632000029",
+      "side": "sh",
+      "extreme_price": "51629.12890625",
       "impulse_ok": "true",
-      "sw1_time": "2026-12-31 15:00 HKT",
-      "sw2_time": "2026-12-31 17:00 HKT"
+      "sw1_time": "2026-12-31 12:00 HKT",
+      "sw2_time": "2026-12-31 22:00 HKT"
+    },
+    {
+      "id": "BTCUSD-SH-20261225",
+      "symbol": "BTCUSD",
+      "date": "2026-12-31",
+      "source": "swing",
+      "side": "sh",
+      "extreme_price": "51629.12890625",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-31 12:00 HKT",
+      "sw2_time": "2026-12-31 22:00 HKT"
     }
   ],
   "follow_seeded": false,
-  "follow_evaluated": 325
+  "follow_evaluated": 327
 }
