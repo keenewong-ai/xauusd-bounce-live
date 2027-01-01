@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T15:53:37+08:00",
+  "updated_at": "2027-01-01T19:51:57+08:00",
   "asof": "2027-01-01",
   "touch_start": "2026-10-01",
   "touch_end": "2027-01-01",
@@ -7,26 +7,7 @@
   "hist_rows": 493,
   "hist_bounce_ok": 329,
   "levels_rows": 104,
-  "new_bounces": [
-    {
-      "id": "BTCUSD-SH-20261209",
-      "symbol": "BTCUSD",
-      "date": "2026-12-31",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "51023.44921875",
-      "bounce_atr": "1962.515625"
-    },
-    {
-      "id": "BTCUSD-SH-20261225",
-      "symbol": "BTCUSD",
-      "date": "2026-12-31",
-      "source": "swing",
-      "side": "sh",
-      "touch_price": "50651.15625",
-      "bounce_atr": "1590.22265625"
-    }
-  ],
+  "new_bounces": [],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -35,30 +16,7 @@
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
   "hist_follow_up_ok": 237,
-  "new_follow_ups": [
-    {
-      "id": "BTCUSD-SH-20261209",
-      "symbol": "BTCUSD",
-      "date": "2026-12-31",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "51629.12890625",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-31 12:00 HKT",
-      "sw2_time": "2026-12-31 22:00 HKT"
-    },
-    {
-      "id": "BTCUSD-SH-20261225",
-      "symbol": "BTCUSD",
-      "date": "2026-12-31",
-      "source": "swing",
-      "side": "sh",
-      "extreme_price": "51629.12890625",
-      "impulse_ok": "true",
-      "sw1_time": "2026-12-31 12:00 HKT",
-      "sw2_time": "2026-12-31 22:00 HKT"
-    }
-  ],
+  "new_follow_ups": [],
   "follow_seeded": false,
   "follow_evaluated": 327
 }
