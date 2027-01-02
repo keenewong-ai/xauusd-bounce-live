@@ -1,13 +1,23 @@
 {
-  "updated_at": "2027-01-02T11:48:20+08:00",
+  "updated_at": "2027-01-02T15:50:50+08:00",
   "asof": "2027-01-02",
   "touch_start": "2026-10-02",
   "touch_end": "2027-01-02",
   "week_id": "2026-12-28",
   "hist_rows": 483,
-  "hist_bounce_ok": 324,
-  "levels_rows": 97,
-  "new_bounces": [],
+  "hist_bounce_ok": 325,
+  "levels_rows": 99,
+  "new_bounces": [
+    {
+      "id": "NZDCHF-SL-20261228",
+      "symbol": "NZDCHF",
+      "date": "2026-12-31",
+      "source": "swing",
+      "side": "sl",
+      "touch_price": "0.4632000029",
+      "bounce_atr": "0.0020000041"
+    }
+  ],
   "week_reset": false,
   "symbols_added": [],
   "seeded_symbols": [],
@@ -15,8 +25,20 @@
   "seeded_bounce_ok_by_symbol": {},
   "errors": [],
   "data_source": "Yahoo Finance (XAUUSD via GC=F; FX via PAIR=X); not Pepperstone",
-  "hist_follow_up_ok": 230,
-  "new_follow_ups": [],
+  "hist_follow_up_ok": 231,
+  "new_follow_ups": [
+    {
+      "id": "NZDCHF-SL-20261228",
+      "symbol": "NZDCHF",
+      "date": "2026-12-31",
+      "source": "swing",
+      "side": "sl",
+      "extreme_price": "0.4632000029",
+      "impulse_ok": "true",
+      "sw1_time": "2026-12-31 15:00 HKT",
+      "sw2_time": "2026-12-31 17:00 HKT"
+    }
+  ],
   "follow_seeded": false,
-  "follow_evaluated": 320
+  "follow_evaluated": 321
 }
